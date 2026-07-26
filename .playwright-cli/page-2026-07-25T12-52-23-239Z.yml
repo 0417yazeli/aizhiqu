@@ -1,0 +1,17 @@
+- generic [ref=e14]:
+  - generic [ref=e15]:
+    - generic [ref=e29]: 智趣AI学堂
+    - generic [ref=e30]: 学习AI，也学会帮助别人更好地使用AI
+  - generic [ref=e31]:
+    - generic [ref=e32]: 登录
+    - generic [ref=e33]:
+      - generic [ref=e34]: 用户名
+      - textbox "请输入用户名" [ref=e35]
+    - generic [ref=e36]:
+      - generic [ref=e37]: 密码
+      - textbox "请输入密码" [ref=e38]
+    - button "登录" [ref=e39] [cursor=pointer]
+    - generic [ref=e44]:
+      - text: 还没有账号？
+      - link "立即注册" [ref=e45] [cursor=pointer]:
+        - /url: /register

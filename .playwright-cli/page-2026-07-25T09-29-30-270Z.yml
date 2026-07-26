@@ -1,0 +1,38 @@
+- generic [ref=e518]:
+  - generic:
+    - generic:
+      - generic:
+        - link "(tabs), back" [ref=e520] [cursor=pointer]:
+          - /url: /
+        - heading "师徒任务" [level=1] [ref=e523]
+  - generic [ref=e529]:
+    - generic [ref=e530]:
+      - generic [ref=e531]:
+        - generic [ref=e532]: AI思维骰子试炼
+        - generic [ref=e533]:
+          - generic [ref=e534]: 本次老手
+          - generic [ref=e536]: 等待新手确认
+      - generic "取消房间" [ref=e538] [cursor=pointer]
+    - generic [ref=e542]:
+      - generic [ref=e543]:
+        - generic [ref=e549]: 老手
+        - generic [ref=e550]: 测试同学
+      - generic [ref=e552]:
+        - generic [ref=e558]: 新手
+        - generic [ref=e559]: 新手同学
+    - generic [ref=e632]:
+      - generic [ref=e639]:
+        - generic [ref=e640]: 比较修改前后
+        - generic [ref=e641]: 重点观察老手补充了哪些信息
+      - generic [ref=e642]:
+        - generic [ref=e643]: 新手原始指令
+        - generic [ref=e644]: 请作为耐心的小学科学老师，检查一段回答中可能出现的错误。保持中立并提醒我核对事实，并且使用三个要点回答。
+      - generic [ref=e645]:
+        - generic [ref=e646]: 老手优化后的指令
+        - generic [ref=e647]: 请作为耐心的小学科学老师，检查一段回答中可能出现的错误。先说明判断依据，再用三个要点回答；使用简单、鼓励的语气；不确定的内容要明确说明。
+      - generic [ref=e648]:
+        - generic [ref=e649]: 老手说明
+        - generic [ref=e650]: 你的目标和格式已经清楚，可以再补充给谁看、内容来源和不确定时如何处理。
+      - generic [ref=e651]:
+        - generic [ref=e655]: 等待新手确认
+        - generic [ref=e656]: 新手确认理解后，双方都会获得完成记录。

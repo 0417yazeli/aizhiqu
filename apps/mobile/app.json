@@ -1,0 +1,59 @@
+{
+  "expo": {
+    "name": "智趣AI学堂",
+    "slug": "zhiqu-ai-school",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/zhiqu-icon.png",
+    "scheme": "zhiqu",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "icon": "./assets/images/zhiqu-icon.png",
+      "bundleIdentifier": "com.zhiqu.aischool",
+      "config": {
+        "usesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#2457D6",
+        "foregroundImage": "./assets/images/zhiqu-icon-foreground.png",
+        "monochromeImage": "./assets/images/zhiqu-icon-foreground.png"
+      },
+      "package": "com.zhiqu.aischool",
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "output": "static",
+      "favicon": "./assets/images/zhiqu-icon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#2457D6",
+          "image": "./assets/images/zhiqu-icon-foreground.png",
+          "imageWidth": 112
+        }
+      ],
+      [
+        "expo-secure-store",
+        {
+          "configureAndroidBackup": true
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "允许智趣AI学堂使用麦克风，向设计师传达需求。",
+          "recordAudioAndroid": true
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    }
+  }
+}

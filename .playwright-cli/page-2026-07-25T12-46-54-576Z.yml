@@ -1,0 +1,24 @@
+- generic [ref=f1e306]:
+  - generic [ref=f1e307]:
+    - generic "返回魔法大厅" [ref=f1e308] [cursor=pointer]
+    - generic [ref=f1e311]:
+      - generic [ref=f1e312]: AI 魔法传声筒
+      - generic [ref=f1e313]: 等待新手加入
+    - generic [ref=f1e314]: 老手
+  - generic [ref=f1e316]:
+    - generic [ref=f1e317]:
+      - generic [ref=f1e323]: 出题老手
+      - generic [ref=f1e324]: 魔法老手
+    - generic [ref=f1e329]:
+      - generic [ref=f1e335]: 猜词新手
+      - generic [ref=f1e336]: 等待加入
+  - generic [ref=f1e337]:
+    - generic [ref=f1e341]: 把邀请码交给新手
+    - generic [ref=f1e342]: 新手在另一台设备输入这 6 位数字后，老手的魔法书才会翻到出题页。
+    - generic [ref=f1e343]:
+      - generic [ref=f1e344]: "5"
+      - generic [ref=f1e346]: "8"
+      - generic [ref=f1e348]: "8"
+      - generic [ref=f1e350]: "7"
+      - generic [ref=f1e352]: "0"
+      - generic [ref=f1e354]: "6"

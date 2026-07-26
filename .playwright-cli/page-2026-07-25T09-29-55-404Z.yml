@@ -1,0 +1,28 @@
+- generic [ref=e248]:
+  - generic:
+    - generic:
+      - generic:
+        - link "(tabs), back" [ref=e250] [cursor=pointer]:
+          - /url: /
+        - heading "师徒任务" [level=1] [ref=e253]
+  - generic [ref=e259]:
+    - generic [ref=e261]:
+      - generic [ref=e262]: AI思维骰子试炼
+      - generic [ref=e263]:
+        - generic [ref=e264]: 本次新手
+        - generic [ref=e266]: 任务已完成
+    - generic [ref=e268]:
+      - generic [ref=e269]:
+        - generic [ref=e275]: 老手
+        - generic [ref=e276]: 测试同学
+      - generic [ref=e278]:
+        - generic [ref=e284]: 新手
+        - generic [ref=e285]: 新手同学
+    - generic [ref=e401]:
+      - generic [ref=e406]: 师徒共同完成
+      - generic [ref=e407]: 测试同学 和 新手同学 已完成提示词协作试炼
+      - generic [ref=e408]: 指令搭档徽章
+      - generic [ref=e410]:
+        - generic [ref=e411]: 最终优化指令
+        - generic [ref=e412]: 请作为耐心的小学科学老师，检查一段回答中可能出现的错误。先说明判断依据，再用三个要点回答；使用简单、鼓励的语气；不确定的内容要明确说明。
+      - button "返回师徒首页" [ref=e413] [cursor=pointer]

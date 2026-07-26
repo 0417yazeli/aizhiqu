@@ -1,0 +1,65 @@
+- generic [ref=e248]:
+  - generic:
+    - generic:
+      - generic:
+        - link "(tabs), back" [ref=e250] [cursor=pointer]:
+          - /url: /
+        - heading "师徒任务" [level=1] [ref=e253]
+  - generic [ref=e259]:
+    - generic [ref=e261]:
+      - generic [ref=e262]: AI思维骰子试炼
+      - generic [ref=e263]:
+        - generic [ref=e264]: 本次新手
+        - generic [ref=e266]: 新手正在完成任务
+    - generic [ref=e268]:
+      - generic [ref=e269]:
+        - generic [ref=e275]: 老手
+        - generic [ref=e276]: 测试同学
+      - generic [ref=e278]:
+        - generic [ref=e284]: 新手
+        - generic [ref=e285]: 新手同学
+    - generic [ref=e286]:
+      - generic [ref=e291]:
+        - generic [ref=e292]: 拼装一条清楚的AI指令
+        - generic [ref=e293]: 选择四类信息，也可以一次摇出新的组合
+      - button "摇动四颗骰子" [active] [ref=e294] [cursor=pointer]
+      - generic [ref=e299]:
+        - generic [ref=e300]: 角色
+        - generic [ref=e302]:
+          - generic [ref=e303] [cursor=pointer]: 耐心的小学科学老师
+          - generic [ref=e305] [cursor=pointer]: 会讲故事的历史向导
+          - generic [ref=e307] [cursor=pointer]: 严格但友好的错题教练
+          - generic [ref=e309] [cursor=pointer]: 充满想象力的美术伙伴
+          - generic [ref=e311] [cursor=pointer]: 善于提问的阅读老师
+          - generic [ref=e313] [cursor=pointer]: 重视安全的AI使用助手
+      - generic [ref=e315]:
+        - generic [ref=e316]: 场景
+        - generic [ref=e318]:
+          - generic [ref=e319] [cursor=pointer]: 帮助我理解一次没听懂的课堂知识
+          - generic [ref=e321] [cursor=pointer]: 为班级分享准备一个简短说明
+          - generic [ref=e323] [cursor=pointer]: 整理今天学到的三个重点
+          - generic [ref=e325] [cursor=pointer]: 设计一个在家能完成的小实验
+          - generic [ref=e327] [cursor=pointer]: 检查一段回答中可能出现的错误
+          - generic [ref=e329] [cursor=pointer]: 把一段复杂内容解释给同学听
+      - generic [ref=e331]:
+        - generic [ref=e332]: 语气
+        - generic [ref=e334]:
+          - generic [ref=e335] [cursor=pointer]: 使用简单、鼓励的语气
+          - generic [ref=e337] [cursor=pointer]: 像朋友聊天一样自然
+          - generic [ref=e339] [cursor=pointer]: 认真、清楚，不使用夸张说法
+          - generic [ref=e341] [cursor=pointer]: 有趣但不要使用难词
+          - generic [ref=e343] [cursor=pointer]: 先提问再给出提示
+          - generic [ref=e345] [cursor=pointer]: 保持中立并提醒我核对事实
+      - generic [ref=e347]:
+        - generic [ref=e348]: 要求
+        - generic [ref=e350]:
+          - generic [ref=e351] [cursor=pointer]: 答案不超过150字
+          - generic [ref=e353] [cursor=pointer]: 使用三个要点回答
+          - generic [ref=e355] [cursor=pointer]: 给出一个生活中的例子
+          - generic [ref=e357] [cursor=pointer]: 最后出一道自测题
+          - generic [ref=e359] [cursor=pointer]: 不确定的内容要明确说明
+          - generic [ref=e361] [cursor=pointer]: 不要收集任何个人信息
+      - generic [ref=e363]:
+        - generic [ref=e364]: 拼装后的指令
+        - textbox [ref=e365]: 请作为耐心的小学科学老师，检查一段回答中可能出现的错误。保持中立并提醒我核对事实，并且使用三个要点回答。
+      - button "提交给老手" [ref=e366] [cursor=pointer]

@@ -1,0 +1,17 @@
+- generic [ref=e311]:
+  - generic [ref=e312]:
+    - generic "返回魔法大厅" [ref=e313] [cursor=pointer]
+    - generic [ref=e316]:
+      - generic [ref=e317]: AI 魔法传声筒
+      - generic [ref=e318]: 老手正在施法
+    - generic [ref=e319]: 新手
+  - generic [ref=e321]:
+    - generic [ref=e322]:
+      - generic [ref=e328]: 出题老手
+      - generic [ref=e329]: 魔法老手
+    - generic [ref=e334]:
+      - generic [ref=e340]: 猜词新手
+      - generic [ref=e341]: 魔法新手
+  - generic [ref=e342]:
+    - generic [ref=e346]: 等待老手施法中...
+    - generic [ref=e347]: 星星正在转动，老手的四颗魔法药丸会变成一张被封印的图片。

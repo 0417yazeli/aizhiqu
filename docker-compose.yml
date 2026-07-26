@@ -1,0 +1,46 @@
+services:
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-zhiqu}
+      MYSQL_USER: ${MYSQL_USER:-zhiqu}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-zhiqu-local-password}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root-local-password}
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u root -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  server:
+    build:
+      context: ./apps/server
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      DB_URL: jdbc:mysql://mysql:3306/${MYSQL_DATABASE:-zhiqu}?useUnicode=true&characterEncoding=utf8&serverTimezone=UTC
+      DB_USERNAME: ${MYSQL_USER:-zhiqu}
+      DB_PASSWORD: ${MYSQL_PASSWORD:-zhiqu-local-password}
+      APP_JWT_SECRET: ${APP_JWT_SECRET:-replace-this-before-production-with-a-long-random-value}
+      APP_ALLOWED_ORIGINS: ${APP_ALLOWED_ORIGINS:-http://localhost:8081}
+      DASHSCOPE_API_KEY: ${DASHSCOPE_API_KEY:-}
+      DASHSCOPE_BASE_URL: ${DASHSCOPE_BASE_URL:-}
+      DASHSCOPE_MODEL: ${DASHSCOPE_MODEL:-qwen3.7-flash}
+      MEDIA_ROOT: /app/media
+      SERVER_PORT: 8080
+    ports:
+      - "8080:8080"
+    volumes:
+      - server-media:/app/media
+
+volumes:
+  mysql-data:
+  server-media:

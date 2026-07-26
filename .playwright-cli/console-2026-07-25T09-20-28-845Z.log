@@ -1,0 +1,20 @@
+[    1738ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70006
+[    1820ms] [LOG] Running application "main" with appParams:
+ {rootTag: #root, hydrate: undefined} 
+Development-level warnings: ON.
+Performance optimizations: OFF. @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70006
+[    1827ms] [VERBOSE] [DOM] Password field is not contained in a form: (More info: https://goo.gl/9p2vKq) %o @ http://localhost:8081/register:0
+[    1828ms] [VERBOSE] [DOM] Password field is not contained in a form: (More info: https://goo.gl/9p2vKq) %o @ http://localhost:8081/register:0
+[    2211ms] [VERBOSE] [DOM] Password field is not contained in a form: (More info: https://goo.gl/9p2vKq) %o @ http://localhost:8081/register:0
+[    2211ms] [VERBOSE] [DOM] Password field is not contained in a form: (More info: https://goo.gl/9p2vKq) %o @ http://localhost:8081/register:0
+[ 1826974ms] [WARNING] Disconnected from Metro (1006)
+To reconnect:
+- Ensure that Metro is running and available on the same network
+- Reload this app (will trigger further help if Metro cannot be connected to) @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70006
+[ 5045976ms] [ERROR] Failed to load resource: the server responded with a status of 401 () @ http://localhost:8080/api/mentor-rooms/active:0
+[ 5045985ms] [ERROR] Failed to load resource: the server responded with a status of 401 () @ http://localhost:8080/api/learning-tasks:0
+[ 5045986ms] [ERROR] Failed to load resource: the server responded with a status of 401 () @ http://localhost:8080/api/mentor-rooms/def82052-bd6f-4b9e-99db-04aa4a2187a1:0
+[79179495ms] [ERROR] Failed to load resource: the server responded with a status of 401 () @ http://localhost:8080/api/mentor-rooms/def82052-bd6f-4b9e-99db-04aa4a2187a1:0
+[79179581ms] [ERROR] Failed to load resource: the server responded with a status of 401 () @ http://localhost:8080/api/learning-tasks:0
+[79179588ms] [ERROR] Failed to load resource: the server responded with a status of 401 () @ http://localhost:8080/api/mentor-rooms/active:0
+[79180016ms] [ERROR] Failed to load resource: the server responded with a status of 401 () @ http://localhost:8080/api/auth/refresh:0

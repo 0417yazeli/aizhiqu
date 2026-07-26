@@ -1,0 +1,22 @@
+- generic [ref=e14]:
+  - generic [ref=e28]:
+    - generic [ref=e29]: 创建学习账号
+    - generic [ref=e30]: 注册后可以跨设备保存收藏、历史和师徒记录
+  - generic [ref=e31]:
+    - generic [ref=e32]:
+      - generic [ref=e33]: 用户名
+      - textbox "4-24位字母、数字或下划线" [ref=e34]
+    - generic [ref=e35]:
+      - generic [ref=e36]: 昵称
+      - textbox "在师徒任务中显示的名字" [ref=e37]
+    - generic [ref=e38]:
+      - generic [ref=e39]: 密码
+      - textbox "至少8位" [ref=e40]
+    - generic [ref=e41]:
+      - generic [ref=e42]: 确认密码
+      - textbox "再次输入密码" [ref=e43]
+    - button "注册并进入学堂" [ref=e44] [cursor=pointer]
+    - generic [ref=e49]:
+      - text: 已有账号？
+      - link "返回登录" [ref=e50] [cursor=pointer]:
+        - /url: /login

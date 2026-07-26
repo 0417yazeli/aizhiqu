@@ -1,0 +1,111 @@
+- generic [ref=e93]:
+  - generic [ref=e94]:
+    - generic [ref=e101]:
+      - generic [ref=e103]:
+        - generic [ref=e104]: 智趣AI学堂
+        - generic [ref=e105]: 测试同学，今天从一个具体问题开始学习
+      - generic [ref=e112] [cursor=pointer]:
+        - generic [ref=e113]: 师徒协作
+        - generic [ref=e114]: 和伙伴一起完成AI试炼
+        - generic [ref=e115]: 新手实践，老手检查，一起比较修改前后的结果
+      - generic [ref=e118]:
+        - generic [ref=e119]: 为你推荐
+        - generic [ref=e127] [cursor=pointer]:
+          - generic [ref=e128]: 提示词 · 6分钟
+          - generic [ref=e132]: 把问题说清楚的四个方法
+          - generic [ref=e133]: 使用目标、背景、格式和限制，让AI更准确地理解任务。
+        - generic [ref=e139] [cursor=pointer]:
+          - generic [ref=e140]: AI安全 · 5分钟
+          - generic [ref=e144]: 哪些信息不能交给AI？
+          - generic [ref=e145]: 学会识别家庭住址、联系方式和证件信息等敏感数据。
+        - generic [ref=e151] [cursor=pointer]:
+          - generic [ref=e152]: 提示词 · 4分钟
+          - generic [ref=e157]: 提示词修改前后对比
+          - generic [ref=e158]: 观察同一个问题在补充条件后得到怎样不同的回答。
+      - generic [ref=e161]:
+        - generic [ref=e162]: 本周热门
+        - generic [ref=e167] [cursor=pointer]:
+          - generic [ref=e168]: 提示词 · 6分钟
+          - generic [ref=e172]: 把问题说清楚的四个方法
+          - generic [ref=e173]: 使用目标、背景、格式和限制，让AI更准确地理解任务。
+        - generic [ref=e179] [cursor=pointer]:
+          - generic [ref=e180]: 提示词 · 4分钟
+          - generic [ref=e185]: 提示词修改前后对比
+          - generic [ref=e186]: 观察同一个问题在补充条件后得到怎样不同的回答。
+        - generic [ref=e192] [cursor=pointer]:
+          - generic [ref=e193]: AI基础 · 5分钟
+          - generic [ref=e197]: AI到底是什么？
+          - generic [ref=e198]: 从会识别图片的程序开始，理解人工智能和普通程序的区别。
+    - generic [ref=e257]:
+      - generic [ref=e259]:
+        - generic [ref=e260]: 内容分类
+        - generic [ref=e261]: 按内容形式和AI主题寻找学习材料
+      - generic [ref=e262]:
+        - button [ref=e427] [cursor=pointer]:
+          - generic [ref=e264]: 全部
+        - button [ref=e428] [cursor=pointer]:
+          - generic [ref=e266]: 图文
+        - button [ref=e429] [cursor=pointer]:
+          - generic [ref=e268]: 视频
+      - generic [ref=e269]:
+        - generic [ref=e270] [cursor=pointer]: 全部主题
+        - generic [ref=e272] [cursor=pointer]: AI基础
+        - generic [ref=e274] [cursor=pointer]: 提示词
+        - generic [ref=e276] [cursor=pointer]: AI安全
+        - generic [ref=e278] [cursor=pointer]: 生活中的AI
+      - generic [ref=e280]:
+        - generic [ref=e296] [cursor=pointer]:
+          - generic [ref=e297]: AI基础 · 3分钟
+          - generic [ref=e302]: 三分钟认识机器学习
+          - generic [ref=e303]: 用“观察许多例子”的方式理解机器学习如何寻找规律。
+        - generic [ref=e321] [cursor=pointer]:
+          - generic [ref=e322]: 提示词 · 4分钟
+          - generic [ref=e327]: 提示词修改前后对比
+          - generic [ref=e328]: 观察同一个问题在补充条件后得到怎样不同的回答。
+        - generic [ref=e346] [cursor=pointer]:
+          - generic [ref=e347]: AI安全 · 4分钟
+          - generic [ref=e352]: AI也会答错
+          - generic [ref=e353]: 通过三个例子学习核对AI回答中的事实、来源和计算过程。
+        - generic [ref=e371] [cursor=pointer]:
+          - generic [ref=e372]: 生活中的AI · 5分钟
+          - generic [ref=e377]: 推荐系统为什么懂你
+          - generic [ref=e378]: 了解观看、收藏和跳过等行为如何影响内容推荐。
+    - generic [ref=e497]:
+      - generic [ref=e499]:
+        - generic [ref=e500]: 师徒协作
+        - generic [ref=e501]: 两个真实账号在不同设备上完成同一个学习任务
+      - generic [ref=e502]:
+        - button "我是老手" [ref=e503] [cursor=pointer]
+        - button "我是新手" [ref=e505] [cursor=pointer]
+      - generic [ref=e507]:
+        - generic [ref=e510]:
+          - generic [ref=e511]: 创建师徒房间
+          - generic [ref=e512]: AI思维骰子试炼
+        - generic [ref=e513]: 创建后会得到一个6位邀请码。把邀请码交给身边的新手，等待对方用另一台设备加入。
+        - button "创建房间" [ref=e514] [cursor=pointer]
+    - generic [ref=e436]:
+      - generic [ref=e438]:
+        - generic [ref=e439]: 我的
+        - generic [ref=e440]: 学习记录会跟随账号在不同设备同步
+      - generic [ref=e446]:
+        - generic [ref=e447]: 测试同学
+        - generic [ref=e448]: "@qa_25071649"
+      - generic [ref=e449]:
+        - generic [ref=e450]: 收藏
+        - generic [ref=e457] [cursor=pointer]:
+          - generic [ref=e458]: AI基础 · 3分钟
+          - generic [ref=e463]: 三分钟认识机器学习
+          - generic [ref=e464]: 用“观察许多例子”的方式理解机器学习如何寻找规律。
+      - generic [ref=e467]:
+        - generic [ref=e468]: 最近学习
+        - generic [ref=e476] [cursor=pointer]:
+          - generic [ref=e477]: AI基础 · 3分钟
+          - generic [ref=e482]: 三分钟认识机器学习
+          - generic [ref=e483]: 用“观察许多例子”的方式理解机器学习如何寻找规律。
+      - button [ref=e517] [cursor=pointer]:
+        - generic [ref=e490]: 退出登录
+  - tablist [ref=e202]:
+    - tab "首页" [ref=e204] [cursor=pointer]
+    - tab "分类" [ref=e216] [cursor=pointer]
+    - tab "师徒" [active] [selected] [ref=e226] [cursor=pointer]
+    - tab "我的" [ref=e240] [cursor=pointer]

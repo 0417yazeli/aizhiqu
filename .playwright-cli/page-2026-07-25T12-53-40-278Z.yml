@@ -1,0 +1,42 @@
+- generic [ref=e49]:
+  - generic [ref=e57]:
+    - generic [ref=e59]:
+      - generic [ref=e60]: 智趣AI学堂
+      - generic [ref=e61]: 魔法新手，今天从一个具体问题开始学习
+    - generic [ref=e68] [cursor=pointer]:
+      - generic [ref=e69]: 师徒协作
+      - generic [ref=e70]: 和伙伴一起完成AI试炼
+      - generic [ref=e71]: 新手实践，老手检查，一起比较修改前后的结果
+    - generic [ref=e74]:
+      - generic [ref=e75]: 为你推荐
+      - generic [ref=e84] [cursor=pointer]:
+        - generic [ref=e85]: 提示词 · 6分钟
+        - generic [ref=e89]: 把问题说清楚的四个方法
+        - generic [ref=e90]: 使用目标、背景、格式和限制，让AI更准确地理解任务。
+      - generic [ref=e97] [cursor=pointer]:
+        - generic [ref=e98]: AI安全 · 5分钟
+        - generic [ref=e102]: 哪些信息不能交给AI？
+        - generic [ref=e103]: 学会识别家庭住址、联系方式和证件信息等敏感数据。
+      - generic [ref=e111] [cursor=pointer]:
+        - generic [ref=e112]: 提示词 · 4分钟
+        - generic [ref=e117]: 提示词修改前后对比
+        - generic [ref=e118]: 观察同一个问题在补充条件后得到怎样不同的回答。
+    - generic [ref=e121]:
+      - generic [ref=e122]: 本周热门
+      - generic [ref=e128] [cursor=pointer]:
+        - generic [ref=e129]: 提示词 · 6分钟
+        - generic [ref=e133]: 把问题说清楚的四个方法
+        - generic [ref=e134]: 使用目标、背景、格式和限制，让AI更准确地理解任务。
+      - generic [ref=e142] [cursor=pointer]:
+        - generic [ref=e143]: 提示词 · 4分钟
+        - generic [ref=e148]: 提示词修改前后对比
+        - generic [ref=e149]: 观察同一个问题在补充条件后得到怎样不同的回答。
+      - generic [ref=e156] [cursor=pointer]:
+        - generic [ref=e157]: AI基础 · 5分钟
+        - generic [ref=e161]: AI到底是什么？
+        - generic [ref=e162]: 从会识别图片的程序开始，理解人工智能和普通程序的区别。
+  - tablist [ref=e166]:
+    - tab "首页" [selected] [ref=e168] [cursor=pointer]
+    - tab "分类" [ref=e180] [cursor=pointer]
+    - tab "师徒" [ref=e190] [cursor=pointer]
+    - tab "我的" [ref=e204] [cursor=pointer]

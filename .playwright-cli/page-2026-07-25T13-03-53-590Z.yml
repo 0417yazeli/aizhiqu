@@ -1,0 +1,51 @@
+- generic [ref=f1e12]:
+  - generic [ref=f1e13]:
+    - generic "返回魔法大厅" [ref=f1e14] [cursor=pointer]
+    - generic [ref=f1e17]:
+      - generic [ref=f1e18]: AI 魔法传声筒
+      - generic [ref=f1e19]: 老手正在施法
+    - generic [ref=f1e20]: 老手
+  - generic [ref=f1e22]:
+    - generic [ref=f1e23]:
+      - generic [ref=f1e29]: 出题老手
+      - generic [ref=f1e30]: 魔法新手
+    - generic [ref=f1e35]:
+      - generic [ref=f1e41]: 猜词新手
+      - generic [ref=f1e42]: 魔法老手
+  - generic [ref=f1e43]:
+    - generic [ref=f1e48]:
+      - generic [ref=f1e49]: 选择四颗魔法药丸
+      - generic [ref=f1e50]: 把地点、物件、事件和画风组合成一条精细的生图指令。
+    - generic [ref=f1e51]:
+      - generic [ref=f1e52]: 魔法地点
+      - generic [ref=f1e53]:
+        - generic [ref=f1e54] [cursor=pointer]: 月光城堡
+        - generic [ref=f1e56] [cursor=pointer]: 星光森林
+        - generic [ref=f1e58] [cursor=pointer]: 云端图书馆
+        - generic [ref=f1e60] [cursor=pointer]: 机械花园
+    - generic [ref=f1e62]:
+      - generic [ref=f1e63]: 神秘物件
+      - generic [ref=f1e64]:
+        - generic [ref=f1e65] [cursor=pointer]: 漂浮书本
+        - generic [ref=f1e67] [cursor=pointer]: 发光魔法镜
+        - generic [ref=f1e69] [cursor=pointer]: 会说话的地图
+        - generic [ref=f1e71] [cursor=pointer]: 星尘药瓶
+    - generic [ref=f1e73]:
+      - generic [ref=f1e74]: 正在发生
+      - generic [ref=f1e75]:
+        - generic [ref=f1e76] [cursor=pointer]: 寻找星光钥匙
+        - generic [ref=f1e78] [cursor=pointer]: 修复魔法地图
+        - generic [ref=f1e80] [cursor=pointer]: 开启时间之门
+        - generic [ref=f1e82] [cursor=pointer]: 收集遗失的记忆
+    - generic [ref=f1e84]:
+      - generic [ref=f1e85]: 绘本画风
+      - generic [ref=f1e86]:
+        - generic [ref=f1e87] [cursor=pointer]: 童话水彩
+        - generic [ref=f1e89] [cursor=pointer]: 柔软黏土
+        - generic [ref=f1e91] [cursor=pointer]: 彩色蜡笔
+        - generic [ref=f1e93] [cursor=pointer]: 细腻纸雕
+    - generic [ref=f1e95]:
+      - generic [ref=f1e96]: 本次咒语
+      - generic [ref=f1e97]: 月光城堡 · 漂浮书本 · 寻找星光钥匙 · 童话水彩
+    - generic [ref=f1e98] [cursor=pointer]: 施法并封印图片
+    - generic: 药丸施法

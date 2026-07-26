@@ -1,0 +1,1240 @@
+openapi: 3.1.0
+info:
+  title: 智趣AI学堂 API
+  version: 0.1.0
+  description: V0.1 比赛版的客户端与服务端契约。
+servers:
+  - url: http://localhost:8080
+    description: 本地开发
+tags:
+  - name: Auth
+    description: 注册、登录和令牌生命周期
+  - name: Users
+    description: 当前用户信息
+  - name: Contents
+    description: 分类、内容、收藏和历史
+  - name: LearningTasks
+    description: 可参与的学习关卡
+  - name: MentorRooms
+    description: 双设备师徒房间和状态流转
+  - name: BlindBoxRooms
+    description: AI 盲盒流水线双人房间、媒体和验收状态机
+paths:
+  /api/auth/register:
+    post:
+      tags: [Auth]
+      operationId: register
+      summary: 注册并创建会话
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+      responses:
+        '201':
+          description: 注册并登录成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /api/auth/login:
+    post:
+      tags: [Auth]
+      operationId: login
+      summary: 登录并创建会话
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: 登录成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /api/auth/refresh:
+    post:
+      tags: [Auth]
+      operationId: refresh
+      summary: 轮换访问令牌
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RefreshRequest'
+      responses:
+        '200':
+          description: 令牌轮换成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /api/auth/logout:
+    post:
+      tags: [Auth]
+      operationId: logout
+      summary: 撤销刷新令牌
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RefreshRequest'
+      responses:
+        '204':
+          description: 已退出，重复请求仍返回成功
+  /api/users/me:
+    get:
+      tags: [Users]
+      operationId: getCurrentUser
+      summary: 获取当前用户
+      responses:
+        '200':
+          description: 当前用户
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /api/categories:
+    get:
+      tags: [Contents]
+      operationId: listCategories
+      summary: 获取内容分类
+      security: []
+      responses:
+        '200':
+          description: 有效分类
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Category'
+  /api/contents:
+    get:
+      tags: [Contents]
+      operationId: listContents
+      summary: 获取内容列表
+      security: []
+      parameters:
+        - in: query
+          name: type
+          schema:
+            $ref: '#/components/schemas/ContentType'
+        - in: query
+          name: category
+          description: 分类 slug
+          schema:
+            type: string
+        - in: query
+          name: sort
+          schema:
+            type: string
+            enum: [recommended, popular, newest]
+            default: recommended
+      responses:
+        '200':
+          description: 已发布内容列表
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ContentSummary'
+  /api/contents/{contentId}:
+    get:
+      tags: [Contents]
+      operationId: getContent
+      summary: 获取内容详情
+      security: []
+      parameters:
+        - $ref: '#/components/parameters/ContentId'
+      responses:
+        '200':
+          description: 内容详情
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ContentDetail'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /api/favorites:
+    get:
+      tags: [Contents]
+      operationId: listFavorites
+      summary: 获取收藏列表
+      responses:
+        '200':
+          description: 收藏列表
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ContentSummary'
+  /api/favorites/{contentId}:
+    put:
+      tags: [Contents]
+      operationId: addFavorite
+      summary: 收藏内容
+      parameters:
+        - $ref: '#/components/parameters/ContentId'
+      responses:
+        '204':
+          description: 已收藏，重复请求仍成功
+    delete:
+      tags: [Contents]
+      operationId: removeFavorite
+      summary: 取消收藏
+      parameters:
+        - $ref: '#/components/parameters/ContentId'
+      responses:
+        '204':
+          description: 已取消，记录不存在时仍成功
+  /api/history:
+    get:
+      tags: [Contents]
+      operationId: listHistory
+      summary: 获取浏览历史
+      responses:
+        '200':
+          description: 最近浏览记录
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/HistoryItem'
+  /api/history/{contentId}:
+    put:
+      tags: [Contents]
+      operationId: upsertHistory
+      summary: 更新浏览历史
+      parameters:
+        - $ref: '#/components/parameters/ContentId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HistoryUpdateRequest'
+      responses:
+        '204':
+          description: 已更新
+  /api/learning-tasks:
+    get:
+      tags: [LearningTasks]
+      operationId: listLearningTasks
+      summary: 获取学习关卡
+      responses:
+        '200':
+          description: 可用关卡及词条
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/LearningTask'
+  /api/mentor-rooms:
+    post:
+      tags: [MentorRooms]
+      operationId: createMentorRoom
+      summary: 创建师徒房间
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateRoomRequest'
+      responses:
+        '201':
+          description: 房间创建成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoomSnapshot'
+        '409':
+          description: 用户已有进行中房间，响应 details 可包含 activeRoomId
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+  /api/mentor-rooms/active:
+    get:
+      tags: [MentorRooms]
+      operationId: getActiveRoom
+      summary: 获取当前进行中房间
+      responses:
+        '200':
+          description: 当前进行中房间；没有时返回 null
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/RoomSnapshot'
+                  - type: 'null'
+  /api/mentor-rooms/join:
+    post:
+      tags: [MentorRooms]
+      operationId: joinMentorRoom
+      summary: 使用邀请码加入房间
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/JoinRoomRequest'
+      responses:
+        '200':
+          description: 加入成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoomSnapshot'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /api/mentor-rooms/{roomId}:
+    get:
+      tags: [MentorRooms]
+      operationId: getMentorRoom
+      summary: 获取师徒房间快照
+      parameters:
+        - $ref: '#/components/parameters/RoomId'
+      responses:
+        '200':
+          description: 房间完整快照
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoomSnapshot'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    delete:
+      tags: [MentorRooms]
+      operationId: cancelMentorRoom
+      summary: 取消师徒房间
+      parameters:
+        - $ref: '#/components/parameters/RoomId'
+      responses:
+        '200':
+          description: 取消后的快照
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoomSnapshot'
+  /api/mentor-rooms/{roomId}/submission:
+    post:
+      tags: [MentorRooms]
+      operationId: submitNoviceWork
+      summary: 提交新手提示词
+      parameters:
+        - $ref: '#/components/parameters/RoomId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubmissionRequest'
+      responses:
+        '200':
+          description: 提交后的房间快照；相同 requestId 返回同一结果
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoomSnapshot'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /api/mentor-rooms/{roomId}/review:
+    post:
+      tags: [MentorRooms]
+      operationId: submitMentorReview
+      summary: 提交老手指导
+      parameters:
+        - $ref: '#/components/parameters/RoomId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReviewRequest'
+      responses:
+        '200':
+          description: 指导后的房间快照
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoomSnapshot'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /api/mentor-rooms/{roomId}/confirm:
+    post:
+      tags: [MentorRooms]
+      operationId: confirmMentorResult
+      summary: 确认师徒任务完成
+      parameters:
+        - $ref: '#/components/parameters/RoomId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConfirmRequest'
+      responses:
+        '200':
+          description: 已完成房间快照
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoomSnapshot'
+  /api/magic-game-rooms:
+    post:
+      tags: [MentorRooms]
+      operationId: createMagicGameRoom
+      summary: 创建 AI 魔法传声筒房间
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MagicCreateRoomRequest'
+      responses:
+        '201':
+          description: 魔法房间已创建
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MagicGameSnapshot'
+  /api/magic-game-rooms/active:
+    get:
+      tags: [MentorRooms]
+      operationId: getActiveMagicGameRoom
+      summary: 获取当前魔法对局
+      responses:
+        '200':
+          description: 当前活动对局，没有时返回 null
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/MagicGameSnapshot'
+                  - type: 'null'
+  /api/magic-game-rooms/join:
+    post:
+      tags: [MentorRooms]
+      operationId: joinMagicGameRoom
+      summary: 使用邀请码加入魔法对局
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/JoinRoomRequest'
+      responses:
+        '200':
+          description: 已加入魔法房间
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MagicGameSnapshot'
+  /api/magic-game-rooms/{roomId}:
+    get:
+      tags: [MentorRooms]
+      operationId: getMagicGameRoom
+      summary: 获取魔法房间快照
+      parameters:
+        - $ref: '#/components/parameters/RoomId'
+      responses:
+        '200':
+          description: 魔法房间完整状态
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MagicGameSnapshot'
+    delete:
+      tags: [MentorRooms]
+      operationId: cancelMagicGameRoom
+      summary: 取消魔法房间
+      parameters:
+        - $ref: '#/components/parameters/RoomId'
+      responses:
+        '200':
+          description: 已取消的房间快照
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MagicGameSnapshot'
+  /api/magic-game-rooms/{roomId}/mentor-cast:
+    post:
+      tags: [MentorRooms]
+      operationId: castMagicOriginal
+      summary: 老手施放原图魔法
+      parameters:
+        - $ref: '#/components/parameters/RoomId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MagicCastRequest'
+      responses:
+        '200':
+          description: 原图已封入信封，房间进入猜词阶段
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MagicGameSnapshot'
+  /api/magic-game-rooms/{roomId}/novice-cast:
+    post:
+      tags: [MentorRooms]
+      operationId: castMagicGuess
+      summary: 新手施放猜词魔法
+      parameters:
+        - $ref: '#/components/parameters/RoomId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MagicCastRequest'
+      responses:
+        '200':
+          description: 猜图已生成，房间进入结算阶段
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MagicGameSnapshot'
+  /api/magic-game-rooms/{roomId}/swap:
+    post:
+      tags: [MentorRooms]
+      operationId: swapMagicGameRoles
+      summary: 互换角色开始下一局
+      parameters:
+        - $ref: '#/components/parameters/RoomId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MagicCreateRoomRequest'
+      responses:
+        '200':
+          description: 新一局的房间快照
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MagicGameSnapshot'
+  /api/blind-box-rooms:
+    post:
+      tags: [BlindBoxRooms]
+      operationId: createBlindBoxRoom
+      summary: 创建盲盒流水线房间并成为老板
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BlindBoxCreateRoomRequest'
+      responses:
+        '201':
+          description: 已创建；相同 requestId 安全返回同一房间
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/BlindBoxSnapshot' }
+        '409': { $ref: '#/components/responses/Conflict' }
+  /api/blind-box-rooms/active:
+    get:
+      tags: [BlindBoxRooms]
+      operationId: getActiveBlindBoxRoom
+      summary: 获取当前进行中的盲盒对局
+      responses:
+        '200':
+          description: 当前活动对局；没有时返回 null
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/BlindBoxSnapshot'
+                  - type: 'null'
+  /api/blind-box-rooms/join:
+    post:
+      tags: [BlindBoxRooms]
+      operationId: joinBlindBoxRoom
+      summary: 使用 6 位邀请码加入并成为设计师
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/JoinRoomRequest' }
+      responses:
+        '200':
+          description: 已加入
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/BlindBoxSnapshot' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+  /api/blind-box-rooms/{roomId}:
+    get:
+      tags: [BlindBoxRooms]
+      operationId: getBlindBoxRoom
+      summary: 获取当前用户可见的盲盒房间快照
+      parameters: [{ $ref: '#/components/parameters/RoomId' }]
+      responses:
+        '200':
+          description: 结果阶段之前不会返回 realRequirements；设计师在结算前也不会收到任务线稿与追问记录。
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/BlindBoxSnapshot' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+    delete:
+      tags: [BlindBoxRooms]
+      operationId: cancelBlindBoxRoom
+      summary: 老板取消未完成的盲盒对局
+      parameters: [{ $ref: '#/components/parameters/RoomId' }]
+      responses:
+        '200':
+          description: 已取消的房间快照
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/BlindBoxSnapshot' }
+  /api/blind-box-rooms/{roomId}/questions:
+    post:
+      tags: [BlindBoxRooms]
+      operationId: askBlindBoxQuestion
+      summary: 老板向内置甲方追问
+      parameters: [{ $ref: '#/components/parameters/RoomId' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/BlindBoxQuestionRequest' }
+      responses:
+        '200':
+          description: 返回老板视角快照
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/BlindBoxSnapshot' }
+        '409': { $ref: '#/components/responses/Conflict' }
+  /api/blind-box-rooms/{roomId}/finish-discovery:
+    post:
+      tags: [BlindBoxRooms]
+      operationId: finishBlindBoxDiscovery
+      summary: 老板结束需求挖掘并进入录音阶段
+      parameters: [{ $ref: '#/components/parameters/RoomId' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/BlindBoxIdempotentRequest' }
+      responses:
+        '200':
+          description: 房间进入 VOICE_BRIEFING
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/BlindBoxSnapshot' }
+  /api/blind-box-rooms/{roomId}/audio:
+    post:
+      tags: [BlindBoxRooms]
+      operationId: uploadBlindBoxAudio
+      summary: 老板上传不超过 30 秒、5 MB 的需求录音
+      parameters: [{ $ref: '#/components/parameters/RoomId' }]
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema: { $ref: '#/components/schemas/BlindBoxAudioUploadRequest' }
+      responses:
+        '200':
+          description: 录音已保存，房间进入 PROMPT_WRITING
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/BlindBoxSnapshot' }
+        '400':
+          description: 仅接受 audio/webm、audio/mp4、audio/m4a、audio/aac、audio/mpeg。
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ApiError' }
+  /api/blind-box-rooms/{roomId}/prompt:
+    post:
+      tags: [BlindBoxRooms]
+      operationId: submitBlindBoxPrompt
+      summary: 设计师提交 Prompt，并在提交事务后异步生图和评分
+      parameters: [{ $ref: '#/components/parameters/RoomId' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/BlindBoxPromptRequest' }
+      responses:
+        '200':
+          description: 房间进入 IMAGE_GENERATING；客户端等 WebSocket 通知或轮询新快照。
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/BlindBoxSnapshot' }
+  /api/blind-box-rooms/{roomId}/retry-judge:
+    post:
+      tags: [BlindBoxRooms]
+      operationId: retryBlindBoxJudge
+      summary: 任一成员重新触发失败的验收
+      parameters: [{ $ref: '#/components/parameters/RoomId' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/BlindBoxIdempotentRequest' }
+      responses:
+        '200':
+          description: 评分任务已重新排队
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/BlindBoxSnapshot' }
+  /api/blind-box-rooms/{roomId}/swap:
+    post:
+      tags: [BlindBoxRooms]
+      operationId: swapBlindBoxRoles
+      summary: 结算后互换老板与设计师，直接创建并加入下一局
+      parameters: [{ $ref: '#/components/parameters/RoomId' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/BlindBoxIdempotentRequest' }
+      responses:
+        '200':
+          description: 角色互换后的新房间快照
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/BlindBoxSnapshot' }
+  /api/blind-box-rooms/{roomId}/media/{mediaKey}:
+    get:
+      tags: [BlindBoxRooms]
+      operationId: getBlindBoxMedia
+      summary: 读取同房间成员可访问的录音或生成图
+      parameters:
+        - $ref: '#/components/parameters/RoomId'
+        - in: path
+          name: mediaKey
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: 已鉴权的本地媒体字节流
+          content:
+            audio/webm: { schema: { type: string, format: binary } }
+            audio/mp4: { schema: { type: string, format: binary } }
+            image/jpeg: { schema: { type: string, format: binary } }
+        '403': { $ref: '#/components/responses/Forbidden' }
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    ContentId:
+      in: path
+      name: contentId
+      required: true
+      schema:
+        type: string
+        format: uuid
+    RoomId:
+      in: path
+      name: roomId
+      required: true
+      schema:
+        type: string
+        format: uuid
+  responses:
+    Unauthorized:
+      description: 未登录或令牌无效
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+    Forbidden:
+      description: 当前用户无权执行操作
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+    NotFound:
+      description: 资源不存在或不可见
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+    Conflict:
+      description: 当前资源状态不允许操作
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+  schemas:
+    RegisterRequest:
+      type: object
+      required: [username, password, nickname]
+      properties:
+        username:
+          type: string
+          pattern: '^[A-Za-z0-9_]{4,24}$'
+        password:
+          type: string
+          minLength: 8
+          maxLength: 72
+        nickname:
+          type: string
+          minLength: 2
+          maxLength: 20
+    LoginRequest:
+      type: object
+      required: [username, password]
+      properties:
+        username:
+          type: string
+        password:
+          type: string
+    RefreshRequest:
+      type: object
+      required: [refreshToken]
+      properties:
+        refreshToken:
+          type: string
+          minLength: 32
+    AuthResponse:
+      type: object
+      required: [accessToken, refreshToken, accessTokenExpiresInSeconds, user]
+      properties:
+        accessToken:
+          type: string
+        refreshToken:
+          type: string
+        accessTokenExpiresInSeconds:
+          type: integer
+          example: 900
+        user:
+          $ref: '#/components/schemas/User'
+    User:
+      type: object
+      required: [id, username, nickname]
+      properties:
+        id:
+          type: string
+          format: uuid
+        username:
+          type: string
+        nickname:
+          type: string
+    Category:
+      type: object
+      required: [id, slug, name]
+      properties:
+        id:
+          type: string
+          format: uuid
+        slug:
+          type: string
+        name:
+          type: string
+    ContentType:
+      type: string
+      enum: [ARTICLE, VIDEO]
+    ContentSummary:
+      type: object
+      required: [id, type, title, summary, categoryName, difficulty, durationMinutes, favorite]
+      properties:
+        id:
+          type: string
+          format: uuid
+        type:
+          $ref: '#/components/schemas/ContentType'
+        title:
+          type: string
+        summary:
+          type: string
+        coverUrl:
+          type: [string, 'null']
+        categoryName:
+          type: string
+        difficulty:
+          type: string
+        durationMinutes:
+          type: integer
+        favorite:
+          type: boolean
+    ContentDetail:
+      allOf:
+        - $ref: '#/components/schemas/ContentSummary'
+        - type: object
+          required: [body, sourceName, ageMin, ageMax]
+          properties:
+            body:
+              type: string
+            mediaUrl:
+              type: [string, 'null']
+            sourceName:
+              type: string
+            ageMin:
+              type: integer
+            ageMax:
+              type: integer
+    HistoryUpdateRequest:
+      type: object
+      required: [progressSeconds, completed]
+      properties:
+        progressSeconds:
+          type: integer
+          minimum: 0
+        completed:
+          type: boolean
+    HistoryItem:
+      type: object
+      required: [content, progressSeconds, completed, lastViewedAt]
+      properties:
+        content:
+          $ref: '#/components/schemas/ContentSummary'
+        progressSeconds:
+          type: integer
+        completed:
+          type: boolean
+        lastViewedAt:
+          type: string
+          format: date-time
+    LearningTask:
+      type: object
+      required: [id, slug, title, description, items]
+      properties:
+        id:
+          type: string
+          format: uuid
+        slug:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        items:
+          type: object
+          required: [roles, scenes, tones, requirements, checkItems]
+          properties:
+            roles:
+              type: array
+              items: { type: string }
+            scenes:
+              type: array
+              items: { type: string }
+            tones:
+              type: array
+              items: { type: string }
+            requirements:
+              type: array
+              items: { type: string }
+            checkItems:
+              type: array
+              items: { type: string }
+    CreateRoomRequest:
+      type: object
+      required: [requestId, taskId]
+      properties:
+        requestId:
+          type: string
+          format: uuid
+        taskId:
+          type: string
+          format: uuid
+    JoinRoomRequest:
+      type: object
+      required: [requestId, inviteCode]
+      properties:
+        requestId:
+          type: string
+          format: uuid
+        inviteCode:
+          type: string
+          pattern: '^[0-9]{6}$'
+    SubmissionRequest:
+      type: object
+      required: [requestId, roleItem, sceneItem, toneItem, requirementItem, promptText]
+      properties:
+        requestId:
+          type: string
+          format: uuid
+        roleItem: { type: string, minLength: 1, maxLength: 200 }
+        sceneItem: { type: string, minLength: 1, maxLength: 200 }
+        toneItem: { type: string, minLength: 1, maxLength: 200 }
+        requirementItem: { type: string, minLength: 1, maxLength: 200 }
+        promptText: { type: string, minLength: 1, maxLength: 2000 }
+    ReviewRequest:
+      type: object
+      required: [requestId, goalChecked, contextChecked, formatChecked, constraintChecked, suggestion, optimizedPrompt]
+      properties:
+        requestId:
+          type: string
+          format: uuid
+        goalChecked: { type: boolean }
+        contextChecked: { type: boolean }
+        formatChecked: { type: boolean }
+        constraintChecked: { type: boolean }
+        suggestion: { type: string, minLength: 1, maxLength: 1000 }
+        optimizedPrompt: { type: string, minLength: 1, maxLength: 2000 }
+    ConfirmRequest:
+      type: object
+      required: [requestId]
+      properties:
+        requestId:
+          type: string
+          format: uuid
+    RoomStatus:
+      type: string
+      enum: [WAITING_FOR_NOVICE, NOVICE_WORKING, WAITING_FOR_MENTOR, WAITING_FOR_NOVICE_CONFIRM, COMPLETED, EXPIRED, CANCELLED]
+    RoomRole:
+      type: string
+      enum: [MENTOR, NOVICE]
+    RoomSubmission:
+      type: object
+      required: [roleItem, sceneItem, toneItem, requirementItem, promptText, createdAt]
+      properties:
+        roleItem: { type: string }
+        sceneItem: { type: string }
+        toneItem: { type: string }
+        requirementItem: { type: string }
+        promptText: { type: string }
+        createdAt: { type: string, format: date-time }
+    RoomReview:
+      type: object
+      required: [goalChecked, contextChecked, formatChecked, constraintChecked, suggestion, optimizedPrompt, createdAt]
+      properties:
+        goalChecked: { type: boolean }
+        contextChecked: { type: boolean }
+        formatChecked: { type: boolean }
+        constraintChecked: { type: boolean }
+        suggestion: { type: string }
+        optimizedPrompt: { type: string }
+        createdAt: { type: string, format: date-time }
+    RoomSnapshot:
+      type: object
+      required: [id, taskId, taskTitle, inviteCode, status, currentUserRole, mentor, expiresAt, createdAt]
+      properties:
+        id: { type: string, format: uuid }
+        taskId: { type: string, format: uuid }
+        taskTitle: { type: string }
+        inviteCode: { type: string }
+        status:
+          $ref: '#/components/schemas/RoomStatus'
+        currentUserRole:
+          $ref: '#/components/schemas/RoomRole'
+        mentor:
+          $ref: '#/components/schemas/User'
+        novice:
+          oneOf:
+            - $ref: '#/components/schemas/User'
+            - type: 'null'
+        submission:
+          oneOf:
+            - $ref: '#/components/schemas/RoomSubmission'
+            - type: 'null'
+        review:
+          oneOf:
+            - $ref: '#/components/schemas/RoomReview'
+            - type: 'null'
+        badgeCode:
+          type: [string, 'null']
+        expiresAt: { type: string, format: date-time }
+        createdAt: { type: string, format: date-time }
+        completedAt: { type: [string, 'null'], format: date-time }
+    MagicCreateRoomRequest:
+      type: object
+      required: [requestId]
+      properties:
+        requestId: { type: string, format: uuid }
+    MagicCastRequest:
+      type: object
+      required: [requestId, terms]
+      properties:
+        requestId: { type: string, format: uuid }
+        terms:
+          type: array
+          minItems: 4
+          maxItems: 4
+          uniqueItems: true
+          items: { type: string, minLength: 1, maxLength: 30 }
+    MagicGameStatus:
+      type: string
+      enum: [LOBBY, ROUND_1, ROUND_2, RESULT, EXPIRED, CANCELLED]
+    MagicGameSnapshot:
+      type: object
+      required: [id, inviteCode, status, currentUserRole, mentor, mentorTerms, noviceTerms, expiresAt, createdAt]
+      properties:
+        id: { type: string, format: uuid }
+        inviteCode: { type: string, pattern: '^[0-9]{6}$' }
+        status: { $ref: '#/components/schemas/MagicGameStatus' }
+        currentUserRole: { $ref: '#/components/schemas/RoomRole' }
+        mentor: { $ref: '#/components/schemas/User' }
+        novice:
+          oneOf:
+            - $ref: '#/components/schemas/User'
+            - type: 'null'
+        mentorTerms: { type: array, items: { type: string } }
+        mentorPrompt: { type: [string, 'null'] }
+        mentorImageUrl: { type: [string, 'null'] }
+        noviceTerms: { type: array, items: { type: string } }
+        novicePrompt: { type: [string, 'null'] }
+        noviceImageUrl: { type: [string, 'null'] }
+        matchScore: { type: [integer, 'null'], minimum: 35, maximum: 95 }
+        nextRoomId: { type: [string, 'null'], format: uuid }
+        expiresAt: { type: string, format: date-time }
+        createdAt: { type: string, format: date-time }
+        completedAt: { type: [string, 'null'], format: date-time }
+    BlindBoxCreateRoomRequest:
+      type: object
+      required: [requestId, taskMode]
+      properties:
+        requestId: { type: string, format: uuid }
+        taskMode:
+          type: string
+          enum: [SEED, AI]
+          description: AI 模式由服务端调用 Qwen 生成并校验任务，失败时自动回退内置任务池。
+    BlindBoxIdempotentRequest:
+      type: object
+      required: [requestId]
+      properties:
+        requestId: { type: string, format: uuid }
+    BlindBoxQuestionRequest:
+      allOf:
+        - $ref: '#/components/schemas/BlindBoxIdempotentRequest'
+        - type: object
+          properties:
+            questionIndex: { type: integer, minimum: 0, maximum: 2 }
+            freeQuestion: { type: string, maxLength: 100 }
+          oneOf:
+            - required: [questionIndex]
+            - required: [freeQuestion]
+    BlindBoxAudioUploadRequest:
+      type: object
+      required: [requestId, audio]
+      properties:
+        requestId: { type: string, format: uuid }
+        audio: { type: string, format: binary }
+    BlindBoxPromptRequest:
+      allOf:
+        - $ref: '#/components/schemas/BlindBoxIdempotentRequest'
+        - type: object
+          required: [prompt]
+          properties:
+            prompt: { type: string, minLength: 1, maxLength: 1000 }
+    BlindBoxStatus:
+      type: string
+      enum: [LOBBY, DISCOVERY, VOICE_BRIEFING, PROMPT_WRITING, IMAGE_GENERATING, AI_JUDGING, RESULT, EXPIRED, CANCELLED]
+    BlindBoxRole:
+      type: string
+      enum: [BOSS, DESIGNER]
+    BlindBoxTask:
+      type: object
+      required: [id, source, sketchUrl, vagueRequirement, questions]
+      properties:
+        id: { type: string, format: uuid }
+        source: { type: string, enum: [SEED, AI] }
+        sketchUrl: { type: string, format: uri }
+        vagueRequirement: { type: string }
+        questions:
+          type: array
+          minItems: 3
+          maxItems: 3
+          items: { type: string }
+    BlindBoxDiscoveryEntry:
+      type: object
+      required: [question, answer]
+      properties:
+        question: { type: string }
+        answer: { type: string }
+    BlindBoxScore:
+      type: object
+      required: [matchedDetails, missingDetails]
+      properties:
+        promptScore: { type: [integer, 'null'], minimum: 0, maximum: 100 }
+        imageScore: { type: [integer, 'null'], minimum: 0, maximum: 100 }
+        totalScore: { type: [integer, 'null'], minimum: 0, maximum: 100 }
+        comment: { type: [string, 'null'], maxLength: 500 }
+        matchedDetails: { type: array, items: { type: string } }
+        missingDetails: { type: array, items: { type: string } }
+        error: { type: [string, 'null'], maxLength: 500 }
+    BlindBoxSnapshot:
+      type: object
+      required: [id, inviteCode, status, currentUserRole, boss, discoveryHistory, freeQuestionUsed, score, version, expiresAt, createdAt]
+      properties:
+        id: { type: string, format: uuid }
+        inviteCode: { type: string, pattern: '^[0-9]{6}$' }
+        status: { $ref: '#/components/schemas/BlindBoxStatus' }
+        currentUserRole: { $ref: '#/components/schemas/BlindBoxRole' }
+        boss: { $ref: '#/components/schemas/User' }
+        designer:
+          oneOf:
+            - $ref: '#/components/schemas/User'
+            - type: 'null'
+        task:
+          description: 设计师在 RESULT 前为 null，以防绕过录音直接查看线稿和表面需求。
+          oneOf:
+            - $ref: '#/components/schemas/BlindBoxTask'
+            - type: 'null'
+        realRequirements:
+          description: 仅在 RESULT 返回，服务端保存且结果前不向任何客户端泄露。
+          type: [string, 'null']
+        discoveryHistory:
+          description: 仅老板在 RESULT 前可见；设计师收到空数组。
+          type: array
+          items: { $ref: '#/components/schemas/BlindBoxDiscoveryEntry' }
+        freeQuestionUsed: { type: boolean }
+        audioUrl: { type: [string, 'null'] }
+        audioMimeType: { type: [string, 'null'] }
+        designerPrompt: { type: [string, 'null'] }
+        imageUrl: { type: [string, 'null'] }
+        score: { $ref: '#/components/schemas/BlindBoxScore' }
+        nextRoomId: { type: [string, 'null'], format: uuid }
+        version: { type: integer, minimum: 0 }
+        expiresAt: { type: string, format: date-time }
+        createdAt: { type: string, format: date-time }
+        completedAt: { type: [string, 'null'], format: date-time }
+    ApiError:
+      type: object
+      required: [timestamp, status, code, message, path]
+      properties:
+        timestamp: { type: string, format: date-time }
+        status: { type: integer }
+        code: { type: string }
+        message: { type: string }
+        path: { type: string }
+        fieldErrors:
+          type: object
+          additionalProperties: { type: string }
+        details:
+          type: object
+          additionalProperties: true
+security:
+  - bearerAuth: []
+x-websocket:
+  path: /ws/blind-box
+  authentication: 客户端连接后首先发送 {"type":"AUTH","accessToken":"<JWT>"}；认证成功返回 {"type":"AUTHENTICATED"}。
+  messages:
+    client: [AUTH, PING]
+    server: [AUTHENTICATED, PONG, ROOM_UPDATED]
+  roomUpdated: '{"type":"ROOM_UPDATED","roomId":"<UUID>"}'
+  recovery: WebSocket 断线后客户端自动重连；房间 REST 快照仍是状态真相，并以 2 秒轮询作为通知降级。

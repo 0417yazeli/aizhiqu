@@ -1,0 +1,23 @@
+- generic [ref=e248]:
+  - generic:
+    - generic:
+      - generic:
+        - link "(tabs), back" [ref=e250] [cursor=pointer]:
+          - /url: /
+        - heading "师徒任务" [level=1] [ref=e253]
+  - generic [ref=e259]:
+    - generic [ref=e261]:
+      - generic [ref=e262]: AI思维骰子试炼
+      - generic [ref=e263]:
+        - generic [ref=e264]: 本次新手
+        - generic [ref=e266]: 等待老手指导
+    - generic [ref=e268]:
+      - generic [ref=e269]:
+        - generic [ref=e275]: 老手
+        - generic [ref=e276]: 测试同学
+      - generic [ref=e278]:
+        - generic [ref=e284]: 新手
+        - generic [ref=e285]: 新手同学
+    - generic [ref=e371]:
+      - generic [ref=e375]: 答案已经交给老手
+      - generic [ref=e376]: 老手正在检查目标、背景、格式和限制条件。

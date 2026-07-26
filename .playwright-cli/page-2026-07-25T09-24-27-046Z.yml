@@ -1,0 +1,41 @@
+- generic [ref=e518]:
+  - generic:
+    - generic:
+      - generic:
+        - link "(tabs), back" [ref=e520] [cursor=pointer]:
+          - /url: /
+        - heading "师徒任务" [level=1] [ref=e523]
+  - generic [ref=e529]:
+    - generic [ref=e530]:
+      - generic [ref=e531]:
+        - generic [ref=e532]: AI思维骰子试炼
+        - generic [ref=e533]:
+          - generic [ref=e534]: 本次老手
+          - generic [ref=e536]: 等待老手指导
+      - generic "取消房间" [ref=e538] [cursor=pointer]
+    - generic [ref=e542]:
+      - generic [ref=e543]:
+        - generic [ref=e549]: 老手
+        - generic [ref=e550]: 测试同学
+      - generic [ref=e552]:
+        - generic [ref=e558]: 新手
+        - generic [ref=e559]: 新手同学
+    - generic [ref=e582]:
+      - generic [ref=e588]:
+        - generic [ref=e589]: 检查新手的AI指令
+        - generic [ref=e590]: 指出需要改进的地方，并给出一个更清楚的版本
+      - generic [ref=e591]:
+        - generic [ref=e592]: 新手提交
+        - generic [ref=e593]: 请作为耐心的小学科学老师，检查一段回答中可能出现的错误。保持中立并提醒我核对事实，并且使用三个要点回答。
+      - generic [ref=e594]:
+        - generic [ref=e595] [cursor=pointer]: 目标是否明确
+        - generic [ref=e600] [cursor=pointer]: 背景是否充分
+        - generic [ref=e604] [cursor=pointer]: 输出格式是否明确
+        - generic [active] [ref=e608] [cursor=pointer]: 限制条件是否明确
+      - generic [ref=e612]:
+        - generic [ref=e613]: 给新手的指导
+        - textbox "说明为什么需要修改" [ref=e614]
+      - generic [ref=e615]:
+        - generic [ref=e616]: 优化后的指令
+        - textbox [ref=e617]: 请作为耐心的小学科学老师，检查一段回答中可能出现的错误。保持中立并提醒我核对事实，并且使用三个要点回答。
+      - button "发送指导" [disabled]

@@ -1,0 +1,71 @@
+[    5058ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70006
+[    5211ms] [LOG] Running application "main" with appParams:
+ {rootTag: #root, hydrate: undefined} 
+Development-level warnings: ON.
+Performance optimizations: OFF. @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70006
+[    5743ms] [VERBOSE] [DOM] Password field is not contained in a form: (More info: https://goo.gl/9p2vKq) %o @ http://localhost:8081/login:0
+[  244352ms] [VERBOSE] [DOM] Password field is not contained in a form: (More info: https://goo.gl/9p2vKq) %o @ http://localhost:8081/register:0
+[  244353ms] [VERBOSE] [DOM] Password field is not contained in a form: (More info: https://goo.gl/9p2vKq) %o @ http://localhost:8081/register:0
+[  355383ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_RESET @ https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=1200&q=80:0
+[  355383ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_RESET @ https://images.unsplash.com/photo-1531746790731-6c087fecd65a?auto=format&fit=crop&w=1200&q=80:0
+[ 1208964ms] [ERROR] Failed to load resource: the server responded with a status of 401 () @ http://localhost:8080/api/mentor-rooms/active:0
+[ 1208965ms] [ERROR] Failed to load resource: the server responded with a status of 401 () @ http://localhost:8080/api/mentor-rooms/def82052-bd6f-4b9e-99db-04aa4a2187a1:0
+[ 2794700ms] [WARNING] Disconnected from Metro (1006)
+To reconnect:
+- Ensure that Metro is running and available on the same network
+- Reload this app (will trigger further help if Metro cannot be connected to) @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70006
+[ 6013720ms] [ERROR] Failed to load resource: the server responded with a status of 401 () @ http://localhost:8080/api/users/me:0
+[ 6013729ms] [ERROR] Failed to load resource: the server responded with a status of 401 () @ http://localhost:8080/api/mentor-rooms/active:0
+[ 6013731ms] [ERROR] Failed to load resource: the server responded with a status of 401 () @ http://localhost:8080/api/learning-tasks:0
+[ 6013731ms] [ERROR] Failed to load resource: the server responded with a status of 401 () @ http://localhost:8080/api/favorites:0
+[ 6013732ms] [ERROR] Failed to load resource: the server responded with a status of 401 () @ http://localhost:8080/api/mentor-rooms/def82052-bd6f-4b9e-99db-04aa4a2187a1:0
+[ 6013734ms] [ERROR] Failed to load resource: the server responded with a status of 401 () @ http://localhost:8080/api/history:0
+[ 6914231ms] [ERROR] Failed to load resource: the server responded with a status of 401 () @ http://localhost:8080/api/mentor-rooms/active:0
+[ 7026883ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/mentor-rooms/active:0
+[ 7027208ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/mentor-rooms/f1fc69e5-6d09-4d9a-88fb-57d8ab4a6fc8:0
+[ 7027889ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/mentor-rooms/active:0
+[ 7028212ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/mentor-rooms/f1fc69e5-6d09-4d9a-88fb-57d8ab4a6fc8:0
+[ 7029894ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/mentor-rooms/active:0
+[ 7030217ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/mentor-rooms/f1fc69e5-6d09-4d9a-88fb-57d8ab4a6fc8:0
+[ 7030899ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/mentor-rooms/active:0
+[ 7031219ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/mentor-rooms/f1fc69e5-6d09-4d9a-88fb-57d8ab4a6fc8:0
+[ 7032903ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/mentor-rooms/active:0
+[ 7033223ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/mentor-rooms/f1fc69e5-6d09-4d9a-88fb-57d8ab4a6fc8:0
+[ 7033906ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/mentor-rooms/active:0
+[ 7034226ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/mentor-rooms/f1fc69e5-6d09-4d9a-88fb-57d8ab4a6fc8:0
+[ 7035804ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/mentor-rooms/f1fc69e5-6d09-4d9a-88fb-57d8ab4a6fc8:0
+[ 7035909ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/mentor-rooms/active:0
+[ 7036807ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/mentor-rooms/f1fc69e5-6d09-4d9a-88fb-57d8ab4a6fc8:0
+[ 7036911ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/mentor-rooms/active:0
+[ 7038811ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/mentor-rooms/f1fc69e5-6d09-4d9a-88fb-57d8ab4a6fc8:0
+[ 7038914ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/mentor-rooms/active:0
+[ 7039814ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/mentor-rooms/f1fc69e5-6d09-4d9a-88fb-57d8ab4a6fc8:0
+[ 7039918ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/mentor-rooms/active:0
+[ 7041817ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/mentor-rooms/f1fc69e5-6d09-4d9a-88fb-57d8ab4a6fc8:0
+[ 7041920ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/mentor-rooms/active:0
+[ 7042822ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/mentor-rooms/f1fc69e5-6d09-4d9a-88fb-57d8ab4a6fc8:0
+[ 7042923ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/mentor-rooms/active:0
+[ 7044826ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/mentor-rooms/f1fc69e5-6d09-4d9a-88fb-57d8ab4a6fc8:0
+[ 7044926ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/mentor-rooms/active:0
+[ 7045830ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/mentor-rooms/f1fc69e5-6d09-4d9a-88fb-57d8ab4a6fc8:0
+[ 7045929ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/mentor-rooms/active:0
+[ 7047833ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/mentor-rooms/f1fc69e5-6d09-4d9a-88fb-57d8ab4a6fc8:0
+[ 7047933ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/mentor-rooms/active:0
+[ 7048836ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/mentor-rooms/f1fc69e5-6d09-4d9a-88fb-57d8ab4a6fc8:0
+[ 7048935ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/mentor-rooms/active:0
+[ 7050839ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/mentor-rooms/f1fc69e5-6d09-4d9a-88fb-57d8ab4a6fc8:0
+[ 7050939ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/mentor-rooms/active:0
+[ 7051843ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/mentor-rooms/f1fc69e5-6d09-4d9a-88fb-57d8ab4a6fc8:0
+[ 7051942ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/mentor-rooms/active:0
+[ 7053846ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/mentor-rooms/f1fc69e5-6d09-4d9a-88fb-57d8ab4a6fc8:0
+[ 7053945ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/mentor-rooms/active:0
+[ 7054849ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/mentor-rooms/f1fc69e5-6d09-4d9a-88fb-57d8ab4a6fc8:0
+[ 7054949ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/mentor-rooms/active:0
+[ 7056854ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/mentor-rooms/f1fc69e5-6d09-4d9a-88fb-57d8ab4a6fc8:0
+[ 7056953ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/mentor-rooms/active:0
+[ 7057870ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/mentor-rooms/f1fc69e5-6d09-4d9a-88fb-57d8ab4a6fc8:0
+[ 7057957ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/mentor-rooms/active:0
+[ 7059874ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/mentor-rooms/f1fc69e5-6d09-4d9a-88fb-57d8ab4a6fc8:0
+[ 7059961ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/mentor-rooms/active:0
+[ 7060878ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/mentor-rooms/f1fc69e5-6d09-4d9a-88fb-57d8ab4a6fc8:0
+[ 7060964ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/mentor-rooms/active:0

@@ -1,0 +1,51 @@
+2026-07-26 11:03:17.868960+08:00 jdbc[4]: exception
+org.h2.jdbc.JdbcSQLTimeoutException: Timeout trying to lock table "blind_box_rooms"; SQL statement:
+select bbre1_0.id,bbre1_0.asked_question_indexes,bbre1_0.audio_media_key,bbre1_0.audio_mime_type,bbre1_0.audio_request_id,bbre1_0.boss_user_id,bbre1_0.completed_at,bbre1_0.create_request_id,bbre1_0.created_at,bbre1_0.designer_prompt,bbre1_0.designer_user_id,bbre1_0.discovery_history,bbre1_0.expires_at,bbre1_0.finish_discovery_request_id,bbre1_0.free_question_used,bbre1_0.image_media_key,bbre1_0.image_score,bbre1_0.invite_code,bbre1_0.join_request_id,bbre1_0.judge_comment,bbre1_0.judge_error,bbre1_0.matched_details,bbre1_0.missing_details,bbre1_0.next_room_id,bbre1_0.prompt_request_id,bbre1_0.prompt_score,bbre1_0.retry_request_id,bbre1_0.row_version,bbre1_0.status,bbre1_0.swap_request_id,bbre1_0.task_id,bbre1_0.total_score,bbre1_0.updated_at from blind_box_rooms bbre1_0 where bbre1_0.id=? for update [50200-240]
+2026-07-26 11:30:49.864171+08:00 jdbc[5]: exception
+org.h2.jdbc.JdbcSQLTimeoutException: Timeout trying to lock table "blind_box_rooms"; SQL statement:
+select bbre1_0.id,bbre1_0.asked_question_indexes,bbre1_0.audio_media_key,bbre1_0.audio_mime_type,bbre1_0.audio_request_id,bbre1_0.boss_user_id,bbre1_0.completed_at,bbre1_0.create_request_id,bbre1_0.created_at,bbre1_0.designer_prompt,bbre1_0.designer_user_id,bbre1_0.discovery_history,bbre1_0.expires_at,bbre1_0.finish_discovery_request_id,bbre1_0.free_question_used,bbre1_0.image_media_key,bbre1_0.image_score,bbre1_0.invite_code,bbre1_0.join_request_id,bbre1_0.judge_comment,bbre1_0.judge_error,bbre1_0.matched_details,bbre1_0.missing_details,bbre1_0.next_room_id,bbre1_0.prompt_request_id,bbre1_0.prompt_score,bbre1_0.retry_request_id,bbre1_0.row_version,bbre1_0.status,bbre1_0.swap_request_id,bbre1_0.task_id,bbre1_0.total_score,bbre1_0.updated_at from blind_box_rooms bbre1_0 where bbre1_0.id=? for update [50200-240]
+2026-07-26 11:30:49.889421+08:00 jdbc[7]: exception
+org.h2.jdbc.JdbcSQLTimeoutException: Timeout trying to lock table "blind_box_rooms"; SQL statement:
+select bbre1_0.id,bbre1_0.asked_question_indexes,bbre1_0.audio_media_key,bbre1_0.audio_mime_type,bbre1_0.audio_request_id,bbre1_0.boss_user_id,bbre1_0.completed_at,bbre1_0.create_request_id,bbre1_0.created_at,bbre1_0.designer_prompt,bbre1_0.designer_user_id,bbre1_0.discovery_history,bbre1_0.expires_at,bbre1_0.finish_discovery_request_id,bbre1_0.free_question_used,bbre1_0.image_media_key,bbre1_0.image_score,bbre1_0.invite_code,bbre1_0.join_request_id,bbre1_0.judge_comment,bbre1_0.judge_error,bbre1_0.matched_details,bbre1_0.missing_details,bbre1_0.next_room_id,bbre1_0.prompt_request_id,bbre1_0.prompt_score,bbre1_0.retry_request_id,bbre1_0.row_version,bbre1_0.status,bbre1_0.swap_request_id,bbre1_0.task_id,bbre1_0.total_score,bbre1_0.updated_at from blind_box_rooms bbre1_0 where bbre1_0.id=? for update [50200-240]
+2026-07-26 11:31:13.468731+08:00 jdbc[5]: exception
+org.h2.jdbc.JdbcSQLTimeoutException: Timeout trying to lock table "blind_box_rooms"; SQL statement:
+select bbre1_0.id,bbre1_0.asked_question_indexes,bbre1_0.audio_media_key,bbre1_0.audio_mime_type,bbre1_0.audio_request_id,bbre1_0.boss_user_id,bbre1_0.completed_at,bbre1_0.create_request_id,bbre1_0.created_at,bbre1_0.designer_prompt,bbre1_0.designer_user_id,bbre1_0.discovery_history,bbre1_0.expires_at,bbre1_0.finish_discovery_request_id,bbre1_0.free_question_used,bbre1_0.image_media_key,bbre1_0.image_score,bbre1_0.invite_code,bbre1_0.join_request_id,bbre1_0.judge_comment,bbre1_0.judge_error,bbre1_0.matched_details,bbre1_0.missing_details,bbre1_0.next_room_id,bbre1_0.prompt_request_id,bbre1_0.prompt_score,bbre1_0.retry_request_id,bbre1_0.row_version,bbre1_0.status,bbre1_0.swap_request_id,bbre1_0.task_id,bbre1_0.total_score,bbre1_0.updated_at from blind_box_rooms bbre1_0 where bbre1_0.id=? for update [50200-240]
+2026-07-26 12:36:03.402987+08:00 database: close
+org.h2.message.DbException: IO Exception: "Closing" [90028-240]
+	at org.h2.message.DbException.get(DbException.java:212)
+	at org.h2.mvstore.db.Store.close(Store.java:352)
+	at org.h2.engine.Database.closeOpenFilesAndUnlock(Database.java:1314)
+	at org.h2.engine.Database.closeImpl(Database.java:1276)
+	at org.h2.engine.Database.close(Database.java:1195)
+	at org.h2.engine.Database.onShutdown(Database.java:1180)
+	at org.h2.engine.OnExitDatabaseCloser.onShutdown(OnExitDatabaseCloser.java:85)
+	at org.h2.engine.OnExitDatabaseCloser.run(OnExitDatabaseCloser.java:114)
+Caused by: org.h2.jdbc.JdbcSQLNonTransientException: IO Exception: "Closing" [90028-240]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:566)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	... 8 more
+Caused by: org.h2.mvstore.MVStoreException: java.lang.NoClassDefFoundError: org/h2/mvstore/Chunk$PositionComparator [2.4.240/3]
+	at org.h2.mvstore.DataUtils.newMVStoreException(DataUtils.java:996)
+	at org.h2.mvstore.MVStore.executeFilestoreOperation(MVStore.java:1048)
+	at org.h2.mvstore.RandomAccessStore.compactMoveChunks(RandomAccessStore.java:463)
+	at org.h2.mvstore.RandomAccessStore.compactStore(RandomAccessStore.java:443)
+	at org.h2.mvstore.FileStore.compactStore(FileStore.java:891)
+	at org.h2.mvstore.FileStore.stop(FileStore.java:275)
+	at org.h2.mvstore.MVStore.closeStore(MVStore.java:803)
+	at org.h2.mvstore.MVStore.close(MVStore.java:763)
+	at org.h2.mvstore.db.Store.close(Store.java:348)
+	... 6 more
+Caused by: java.lang.NoClassDefFoundError: org/h2/mvstore/Chunk$PositionComparator
+	at org.h2.mvstore.RandomAccessStore.findChunksToMove(RandomAccessStore.java:516)
+	at org.h2.mvstore.RandomAccessStore.compactMoveChunks(RandomAccessStore.java:479)
+	at org.h2.mvstore.RandomAccessStore.lambda$compactMoveChunks$1(RandomAccessStore.java:468)
+	at org.h2.mvstore.FileStore.executeFileStoreOperation(FileStore.java:1894)
+	at org.h2.mvstore.MVStore.executeFilestoreOperation(MVStore.java:1044)
+	... 13 more
+Caused by: java.lang.ClassNotFoundException: org.h2.mvstore.Chunk$PositionComparator
+	at java.base/java.net.URLClassLoader.findClass(URLClassLoader.java:445)
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:592)
+	at org.springframework.boot.loader.net.protocol.jar.JarUrlClassLoader.loadClass(JarUrlClassLoader.java:107)
+	at org.springframework.boot.loader.launch.LaunchedClassLoader.loadClass(LaunchedClassLoader.java:91)
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:525)
+	... 18 more

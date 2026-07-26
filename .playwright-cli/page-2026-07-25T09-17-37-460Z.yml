@@ -1,0 +1,25 @@
+- generic [ref=e381]:
+  - generic:
+    - generic:
+      - generic:
+        - link "(tabs), back" [ref=e383] [cursor=pointer]:
+          - /url: /
+        - heading "学习内容" [level=1] [ref=e386]
+  - generic [ref=e392]:
+    - generic [ref=e395]:
+      - generic [ref=e396]:
+        - generic [ref=e397]: 视频
+        - generic [ref=e399]: AI基础 · 3分钟 · 7-12岁
+      - generic [ref=e400]:
+        - generic [ref=e401]: 三分钟认识机器学习
+        - generic "取消收藏" [active] [ref=e426] [cursor=pointer]
+      - generic [ref=e405]: 用“观察许多例子”的方式理解机器学习如何寻找规律。
+    - generic [ref=e410]:
+      - generic [ref=e411]: 比赛版视频资源待接入
+      - generic [ref=e412]: 即使视频暂时不可用，也可以阅读下方知识内容继续学习。
+    - generic [ref=e413]:
+      - generic [ref=e414]: 学习内容
+      - generic [ref=e418]: 视频会通过水果分类的例子讲解数据、特征和预测。视频资源不可用时，可以先阅读这段内容并完成课后问题。
+    - generic [ref=e423]:
+      - generic [ref=e424]: 内容来源
+      - generic [ref=e425]: 智趣AI学堂内容组

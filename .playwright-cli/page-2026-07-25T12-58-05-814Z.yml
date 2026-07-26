@@ -1,0 +1,53 @@
+- generic [ref=e311]:
+  - generic [ref=e312]:
+    - generic "返回魔法大厅" [ref=e313] [cursor=pointer]
+    - generic [ref=e316]:
+      - generic [ref=e317]: AI 魔法传声筒
+      - generic [ref=e318]: 新手正在猜词
+    - generic [ref=e319]: 新手
+  - generic [ref=e321]:
+    - generic [ref=e322]:
+      - generic [ref=e328]: 出题老手
+      - generic [ref=e329]: 魔法老手
+    - generic [ref=e334]:
+      - generic [ref=e340]: 猜词新手
+      - generic [ref=e341]: 魔法新手
+  - generic [ref=e348]:
+    - img "老手封印的原图" [ref=e357]
+    - generic [ref=e358]:
+      - generic [ref=e363]:
+        - generic [ref=e364]: 从魔法书中反推
+        - generic [ref=e365]: 选择你认为最接近原图的四个词条，施法后生成自己的猜图。
+      - generic [ref=e366]:
+        - generic [ref=e367]: 魔法地点
+        - generic [ref=e368]:
+          - generic [ref=e369] [cursor=pointer]: 月光城堡
+          - generic [ref=e371] [cursor=pointer]: 星光森林
+          - generic [ref=e373] [cursor=pointer]: 云端图书馆
+          - generic [ref=e375] [cursor=pointer]: 机械花园
+      - generic [ref=e377]:
+        - generic [ref=e378]: 神秘物件
+        - generic [ref=e379]:
+          - generic [ref=e380] [cursor=pointer]: 漂浮书本
+          - generic [ref=e382] [cursor=pointer]: 发光魔法镜
+          - generic [ref=e384] [cursor=pointer]: 会说话的地图
+          - generic [ref=e386] [cursor=pointer]: 星尘药瓶
+      - generic [ref=e388]:
+        - generic [ref=e389]: 正在发生
+        - generic [ref=e390]:
+          - generic [ref=e391] [cursor=pointer]: 寻找星光钥匙
+          - generic [ref=e393] [cursor=pointer]: 修复魔法地图
+          - generic [ref=e395] [cursor=pointer]: 开启时间之门
+          - generic [ref=e397] [cursor=pointer]: 收集遗失的记忆
+      - generic [ref=e399]:
+        - generic [ref=e400]: 绘本画风
+        - generic [ref=e401]:
+          - generic [ref=e402] [cursor=pointer]: 童话水彩
+          - generic [ref=e404] [cursor=pointer]: 柔软黏土
+          - generic [ref=e406] [cursor=pointer]: 彩色蜡笔
+          - generic [ref=e408] [cursor=pointer]: 细腻纸雕
+      - generic [ref=e410]:
+        - generic [ref=e411]: 本次咒语
+        - generic [ref=e412]: 月光城堡 · 漂浮书本 · 寻找星光钥匙 · 童话水彩
+      - generic [ref=e413] [cursor=pointer]: 施法生成猜图
+      - generic: 药丸施法

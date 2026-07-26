@@ -1,0 +1,51 @@
+- generic [ref=e475]:
+  - generic [ref=e476]:
+    - generic "返回魔法大厅" [ref=e477] [cursor=pointer]
+    - generic [ref=e480]:
+      - generic [ref=e481]: AI 魔法传声筒
+      - generic [ref=e482]: 老手正在施法
+    - generic [ref=e483]: 老手
+  - generic [ref=e485]:
+    - generic [ref=e486]:
+      - generic [ref=e492]: 出题老手
+      - generic [ref=e493]: 魔法新手
+    - generic [ref=e498]:
+      - generic [ref=e504]: 猜词新手
+      - generic [ref=e505]: 魔法老手
+  - generic [ref=e506]:
+    - generic [ref=e511]:
+      - generic [ref=e512]: 选择四颗魔法药丸
+      - generic [ref=e513]: 把地点、物件、事件和画风组合成一条精细的生图指令。
+    - generic [ref=e514]:
+      - generic [ref=e515]: 魔法地点
+      - generic [ref=e516]:
+        - generic [ref=e517] [cursor=pointer]: 月光城堡
+        - generic [ref=e519] [cursor=pointer]: 星光森林
+        - generic [ref=e521] [cursor=pointer]: 云端图书馆
+        - generic [ref=e523] [cursor=pointer]: 机械花园
+    - generic [ref=e525]:
+      - generic [ref=e526]: 神秘物件
+      - generic [ref=e527]:
+        - generic [ref=e528] [cursor=pointer]: 漂浮书本
+        - generic [ref=e530] [cursor=pointer]: 发光魔法镜
+        - generic [ref=e532] [cursor=pointer]: 会说话的地图
+        - generic [ref=e534] [cursor=pointer]: 星尘药瓶
+    - generic [ref=e536]:
+      - generic [ref=e537]: 正在发生
+      - generic [ref=e538]:
+        - generic [ref=e539] [cursor=pointer]: 寻找星光钥匙
+        - generic [ref=e541] [cursor=pointer]: 修复魔法地图
+        - generic [ref=e543] [cursor=pointer]: 开启时间之门
+        - generic [ref=e545] [cursor=pointer]: 收集遗失的记忆
+    - generic [ref=e547]:
+      - generic [ref=e548]: 绘本画风
+      - generic [ref=e549]:
+        - generic [ref=e550] [cursor=pointer]: 童话水彩
+        - generic [ref=e552] [cursor=pointer]: 柔软黏土
+        - generic [ref=e554] [cursor=pointer]: 彩色蜡笔
+        - generic [ref=e556] [cursor=pointer]: 细腻纸雕
+    - generic [ref=e558]:
+      - generic [ref=e559]: 本次咒语
+      - generic [ref=e560]: 月光城堡 · 漂浮书本 · 寻找星光钥匙 · 童话水彩
+    - generic [ref=e561] [cursor=pointer]: 施法并封印图片
+    - generic: 药丸施法

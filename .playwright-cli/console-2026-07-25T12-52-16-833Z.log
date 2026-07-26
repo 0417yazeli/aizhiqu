@@ -1,0 +1,321 @@
+[    4626ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70018
+[    4766ms] [LOG] Running application "main" with appParams:
+ {rootTag: #root, hydrate: undefined} 
+Development-level warnings: ON.
+Performance optimizations: OFF. @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70018
+[    4776ms] [VERBOSE] [DOM] Password field is not contained in a form: (More info: https://goo.gl/9p2vKq) %o @ http://localhost:8081/login:0
+[    5044ms] [WARNING] "shadow*" style props are deprecated. Use "boxShadow". @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70018
+[    5302ms] [VERBOSE] [DOM] Password field is not contained in a form: (More info: https://goo.gl/9p2vKq) %o @ http://localhost:8081/login:0
+[  269432ms] [WARNING] props.pointerEvents is deprecated. Use style.pointerEvents @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70018
+[  269439ms] [WARNING] Animated: `useNativeDriver` is not supported because the native animated module is missing. Falling back to JS-based animation. To resolve this, add `RCTAnimation` module to this app, or remove `useNativeDriver`. Make sure to run `bundle exec pod install` first. Read more about autolinking: https://github.com/react-native-community/cli/blob/master/docs/autolinking.md @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70018
+[  589156ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[  590130ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/active:0
+[  590163ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[  591136ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/active:0
+[  592168ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[  593151ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/active:0
+[  593181ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[  594158ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/active:0
+[  595190ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[  596162ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/active:0
+[  596202ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[  597167ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/active:0
+[  598212ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[  599185ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/active:0
+[  599216ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[  600191ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/active:0
+[  601224ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[  602198ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/active:0
+[  602230ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[  603202ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/active:0
+[  604235ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[  605207ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/active:0
+[  605241ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[  606212ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/active:0
+[  607265ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[  608220ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/active:0
+[  608272ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[  609226ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/active:0
+[  610283ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[  611241ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/active:0
+[  611290ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[  612251ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/active:0
+[  613311ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[  614262ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/active:0
+[  614316ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[  615270ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/active:0
+[  616320ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[  617275ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/active:0
+[  617325ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[  618292ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/active:0
+[  619329ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[  620315ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/active:0
+[  620345ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[  621320ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/active:0
+[  622357ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[  623341ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/active:0
+[  623364ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[  624351ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/active:0
+[  625376ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[  626357ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/active:0
+[  626382ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[  627368ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/active:0
+[  628393ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[  629374ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/active:0
+[  629397ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[  630378ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/active:0
+[  631407ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[  632383ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/active:0
+[  632412ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[  633391ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/active:0
+[  634423ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[  635403ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/active:0
+[  635430ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[  636409ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/active:0
+[  637460ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[  638415ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/active:0
+[  638468ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[  639424ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/active:0
+[  640475ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[  641431ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/active:0
+[  641479ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[  642435ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/active:0
+[  643483ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[  644440ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/active:0
+[  644488ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[  645445ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/active:0
+[  694173ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70018
+[  694312ms] [LOG] Running application "main" with appParams:
+ {rootTag: #root, hydrate: undefined} 
+Development-level warnings: ON.
+Performance optimizations: OFF. @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70018
+[  694598ms] [WARNING] "shadow*" style props are deprecated. Use "boxShadow". @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70018
+[  696151ms] [WARNING] props.pointerEvents is deprecated. Use style.pointerEvents @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70018
+[  983828ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[  985234ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[  987364ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[  988423ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[  990558ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[  991638ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[  993816ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[  995021ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[  997127ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[  998199ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1000285ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1001305ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1003363ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1004441ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1006459ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1007526ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1009585ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1010744ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1012805ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1013944ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1016005ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1017702ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1019772ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1020852ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1022898ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1024038ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1026081ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1027160ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1029368ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1030503ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1032583ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1033635ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1035686ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1036708ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1038742ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1039765ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1041976ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1043001ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1045030ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1046044ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1048064ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1049097ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1051131ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1052152ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1054167ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1055192ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1057222ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1058234ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1060263ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1061305ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1063320ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1064344ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1066360ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1067368ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1069381ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1070393ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1072408ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1073420ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1075432ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1076442ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1078449ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1079459ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1081470ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1082484ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1084499ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1085519ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1087531ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1088541ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1090552ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1091566ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1093581ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1094594ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1096611ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1097628ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1099699ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1100721ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1102752ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1103765ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1105783ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1106798ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1108817ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1109827ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1111837ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1112847ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1114854ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1115873ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1117892ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1119099ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1121145ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1122267ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1124314ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1125417ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1127493ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1128721ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1130951ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1132027ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1134055ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1135078ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1137126ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1138231ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1140246ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1141301ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1143371ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1144411ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1146444ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1147475ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1149532ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1150555ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1152571ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1153792ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1155813ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1156887ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1158903ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1159955ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1162000ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1163012ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1165053ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1166076ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1168091ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1169160ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1171203ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1172214ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1174231ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1175251ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1177304ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1178317ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1180354ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1181375ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1183407ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1185247ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1187319ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1188351ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1190374ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1191383ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1193397ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1194415ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1196428ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1197440ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1199449ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1200460ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1202469ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1203478ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1205584ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1206607ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1208625ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1209640ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1211660ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1212718ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1214730ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1215758ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1217779ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1218797ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1220808ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1221818ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1223828ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1224841ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1226851ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1227861ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1229874ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1230883ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1232892ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1233902ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1235916ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1236924ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1238931ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1239943ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1241955ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1242964ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1244990ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1246000ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1248037ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1249052ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1251061ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1252068ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1254072ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1255076ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1257079ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1258082ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1260086ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1261090ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1263094ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1264097ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1266101ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1267105ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1269108ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1270112ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1272119ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1273125ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1275131ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1276136ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1278140ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1279143ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1281147ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1282151ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1284155ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1285159ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1287163ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1288167ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1290170ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1291176ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1293180ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1294184ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1296188ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1297193ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1299197ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1300200ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1302207ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1303211ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1305219ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1306225ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1308230ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1309234ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1311244ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1312248ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1314253ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1315261ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1317284ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1318292ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1320296ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1321301ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1323305ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1324309ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1326314ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1327325ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1329329ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1330332ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1332694ms] [ERROR] Failed to load resource: the server responded with a status of 401 () @ http://localhost:8080/api/magic-game-rooms/24009011-2e83-4087-bfef-2a545afcbf92:0
+[ 1332998ms] [ERROR] Failed to load resource: the server responded with a status of 401 () @ http://localhost:8080/api/auth/refresh:0

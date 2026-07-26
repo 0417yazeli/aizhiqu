@@ -1,0 +1,79 @@
+[    2844ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70006
+[    2964ms] [LOG] Running application "main" with appParams:
+ {rootTag: #root, hydrate: undefined} 
+Development-level warnings: ON.
+Performance optimizations: OFF. @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70006
+[    3537ms] [VERBOSE] [DOM] Password field is not contained in a form: (More info: https://goo.gl/9p2vKq) %o @ http://localhost:8081/login:0
+[ 4187679ms] [WARNING] [Layout children]: Too many screens defined. Route "magic/index" is extraneous. @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70006
+[ 4187689ms] [WARNING] [Layout children]: Too many screens defined. Route "magic/[id]" is extraneous. @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70006
+[ 4268774ms] [WARNING] "shadow*" style props are deprecated. Use "boxShadow". @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70006
+[ 4268812ms] [WARNING] [Layout children]: Too many screens defined. Route "magic/[id]" is extraneous. @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70006
+[ 4269010ms] [VERBOSE] [DOM] Password field is not contained in a form: (More info: https://goo.gl/9p2vKq) %o @ http://localhost:8081/login:0
+[ 4378404ms] Unable to resolve module lucide-react-native/icons/circle-help from /Users/rumi/Desktop/ai志趣/apps/mobile/src/app/magic/[id].tsx: lucide-react-native/icons/circle-help could not be found within the project or in these directories:
+  node_modules
+  3 | import { router, useLocalSearchParams } from 'expo-router';
+  4 | import BookOpen from 'lucide-react-native/icons/book-open';
+> 5 | import CircleHelp from 'lucide-react-native/icons/circle-help';
+    |                         ^
+  6 | import MailOpen from 'lucide-react-native/icons/mail-open';
+  7 | import RefreshCw from 'lucide-react-native/icons/refresh-cw';
+  8 | import ScrollText from 'lucide-react-native/icons/scroll-text';
+[ 4380527ms] Unable to resolve module lucide-react-native/icons/circle-help from /Users/rumi/Desktop/ai志趣/apps/mobile/src/app/magic/[id].tsx: lucide-react-native/icons/circle-help could not be found within the project or in these directories:
+  node_modules
+  3 | import { router, useLocalSearchParams } from 'expo-router';
+  4 | import BookOpen from 'lucide-react-native/icons/book-open';
+> 5 | import CircleHelp from 'lucide-react-native/icons/circle-help';
+    |                         ^
+  6 | import MailOpen from 'lucide-react-native/icons/mail-open';
+  7 | import RefreshCw from 'lucide-react-native/icons/refresh-cw';
+  8 | import ScrollText from 'lucide-react-native/icons/scroll-text';
+[ 4492237ms] Unable to resolve module lucide-react-native/icons/circle-help from /Users/rumi/Desktop/ai志趣/apps/mobile/src/app/magic/[id].tsx: lucide-react-native/icons/circle-help could not be found within the project or in these directories:
+  node_modules
+  3 | import { router, useLocalSearchParams } from 'expo-router';
+  4 | import BookOpen from 'lucide-react-native/icons/book-open';
+> 5 | import CircleHelp from 'lucide-react-native/icons/circle-help';
+    |                         ^
+  6 | import MailOpen from 'lucide-react-native/icons/mail-open';
+  7 | import RefreshCw from 'lucide-react-native/icons/refresh-cw';
+  8 | import ScrollText from 'lucide-react-native/icons/scroll-text';
+[ 4493544ms] Unable to resolve module lucide-react-native/icons/circle-help from /Users/rumi/Desktop/ai志趣/apps/mobile/src/app/magic/[id].tsx: lucide-react-native/icons/circle-help could not be found within the project or in these directories:
+  node_modules
+  3 | import { router, useLocalSearchParams } from 'expo-router';
+  4 | import BookOpen from 'lucide-react-native/icons/book-open';
+> 5 | import CircleHelp from 'lucide-react-native/icons/circle-help';
+    |                         ^
+  6 | import MailOpen from 'lucide-react-native/icons/mail-open';
+  7 | import RefreshCw from 'lucide-react-native/icons/refresh-cw';
+  8 | import ScrollText from 'lucide-react-native/icons/scroll-text';
+[ 4520930ms] Unable to resolve module lucide-react-native/icons/circle-help from /Users/rumi/Desktop/ai志趣/apps/mobile/src/app/magic/[id].tsx: lucide-react-native/icons/circle-help could not be found within the project or in these directories:
+  node_modules
+  3 | import { router, useLocalSearchParams } from 'expo-router';
+  4 | import BookOpen from 'lucide-react-native/icons/book-open';
+> 5 | import CircleHelp from 'lucide-react-native/icons/circle-help';
+    |                         ^
+  6 | import MailOpen from 'lucide-react-native/icons/mail-open';
+  7 | import RefreshCw from 'lucide-react-native/icons/refresh-cw';
+  8 | import ScrollText from 'lucide-react-native/icons/scroll-text';
+[ 4520987ms] Unable to resolve module lucide-react-native/icons/circle-help from /Users/rumi/Desktop/ai志趣/apps/mobile/src/app/magic/[id].tsx: lucide-react-native/icons/circle-help could not be found within the project or in these directories:
+  node_modules
+  3 | import { router, useLocalSearchParams } from 'expo-router';
+  4 | import BookOpen from 'lucide-react-native/icons/book-open';
+> 5 | import CircleHelp from 'lucide-react-native/icons/circle-help';
+    |                         ^
+  6 | import MailOpen from 'lucide-react-native/icons/mail-open';
+  7 | import RefreshCw from 'lucide-react-native/icons/refresh-cw';
+  8 | import ScrollText from 'lucide-react-native/icons/scroll-text';
+[ 4804015ms] Unable to resolve module lucide-react-native/icons/circle-help from /Users/rumi/Desktop/ai志趣/apps/mobile/src/app/magic/[id].tsx: lucide-react-native/icons/circle-help could not be found within the project or in these directories:
+  node_modules
+  3 | import { router, useLocalSearchParams } from 'expo-router';
+  4 | import BookOpen from 'lucide-react-native/icons/book-open';
+> 5 | import CircleHelp from 'lucide-react-native/icons/circle-help';
+    |                         ^
+  6 | import MailOpen from 'lucide-react-native/icons/mail-open';
+  7 | import RefreshCw from 'lucide-react-native/icons/refresh-cw';
+  8 | import ScrollText from 'lucide-react-native/icons/scroll-text';
+[ 4905738ms] [VERBOSE] [DOM] Password field is not contained in a form: (More info: https://goo.gl/9p2vKq) %o @ http://localhost:8081/login:0
+[ 8168313ms] [WARNING] Disconnected from Metro (1006)
+To reconnect:
+- Ensure that Metro is running and available on the same network
+- Reload this app (will trigger further help if Metro cannot be connected to) @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70006

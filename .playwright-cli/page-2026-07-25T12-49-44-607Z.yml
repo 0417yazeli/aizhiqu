@@ -1,0 +1,19 @@
+- generic [ref=e12]:
+  - generic [ref=e20]:
+    - generic [ref=e25]: 双设备验收小游戏
+    - generic [ref=e26]: AI 魔法传声筒
+    - generic [ref=e27]: 用一局图文推理，检查老手、新手、邀请码和同步是否都能正常工作
+  - generic [ref=e34]:
+    - generic [ref=e35]:
+      - generic [ref=e36] [cursor=pointer]: 我是老手
+      - generic [active] [ref=e38] [cursor=pointer]: 我是新手
+    - generic [ref=e40]: 第二台设备
+    - generic [ref=e41]: 输入魔法邀请码
+    - generic [ref=e42]: 新手加入后会收到老手封印的图片，并用自己的词条进行反推。
+    - textbox "6 位邀请码" [ref=e52]
+    - generic: 进入魔法书
+  - generic [ref=e29]:
+    - generic [ref=e30]: 两账号自检顺序
+    - generic [ref=e31]: 1. 两个浏览器窗口或两台设备分别登录不同账号
+    - generic [ref=e32]: 2. 老手创建房间，把邀请码输入新手设备
+    - generic [ref=e33]: 3. 老手出词，新手猜词；两端都出现评级书即代表同步通过
