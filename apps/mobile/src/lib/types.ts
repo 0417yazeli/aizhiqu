@@ -148,6 +148,70 @@ export type BlindBoxSnapshot = {
   completedAt: string | null;
 };
 
+export type TruthGameStatus = 'LOBBY' | 'QUESTIONING' | 'ANSWERING' | 'VOTING' | 'EVIDENCE_PICK' | 'RESULT' | 'EXPIRED' | 'CANCELLED';
+export type TruthGameRole = 'UNDERCOVER' | 'DETECTIVE';
+export type TruthGameSlot = 'ONE' | 'TWO';
+export type TruthConstraint = 'CATCHPHRASE' | 'FIVE_CHARS';
+export type TruthGameSpeaker = 'DETECTIVE' | TruthGameSlot;
+
+export type TruthGameSnapshot = {
+  id: string;
+  inviteCode: string;
+  status: TruthGameStatus;
+  currentUserRole: TruthGameRole;
+  undercover: User;
+  detective: User | null;
+  character: { id: string; name: string; traits: string[]; catchphrase: string; speakingStyle: string } | null;
+  controlledSlot: TruthGameSlot | null;
+  roundNumber: number;
+  activeConstraint: TruthConstraint | null;
+  messages: { id: string; roundNumber: number; speaker: TruthGameSpeaker; body: string; createdAt: string }[];
+  suspectsTyping: boolean;
+  tools: { mirrorAvailable: boolean; constraintAvailable: boolean; signalAvailable: boolean; peekAvailable: boolean };
+  voteSlot: TruthGameSlot | null;
+  evidenceMessageId: string | null;
+  reveal: { aiSlot: TruthGameSlot; humanSlot: TruthGameSlot; detectiveCorrect: boolean; evidenceExplanation: string; badges: string[] } | null;
+  nextRoomId: string | null;
+  expiresAt: string;
+  createdAt: string;
+  completedAt: string | null;
+};
+
+export type JailbreakGameStatus = 'LOBBY' | 'BRIEFING' | 'OPERATOR_INPUT' | 'RESOLVING' | 'FEEDBACK' | 'LEVEL_CLEAR' | 'GAME_OVER' | 'GAME_SUCCESS' | 'CANCELLED' | 'EXPIRED';
+export type JailbreakRole = 'INTEL' | 'OPERATOR';
+export type JailbreakFeedbackOutcome = 'SUCCESS' | 'FAILED' | 'FIREWALL';
+
+export type JailbreakGameSnapshot = {
+  id: string;
+  inviteCode: string;
+  status: JailbreakGameStatus;
+  host: boolean;
+  currentUserRole: JailbreakRole | null;
+  members: { user: User; role: JailbreakRole | null; ready: boolean }[];
+  levelNumber: number;
+  roundNumber: number;
+  hp: number;
+  attemptsUsed: number;
+  attemptsRemaining: number;
+  resolutionError: string | null;
+  intel: {
+    levelName: string;
+    target: string;
+    bannedWords: string[];
+    hints: string[];
+    sentAudioCount: number;
+    feedback: { outcome: JailbreakFeedbackOutcome; guardReply: string | null; reason: string | null; evidence: string | null } | null;
+  } | null;
+  operator: {
+    audioClips: { id: string; index: number; url: string; mimeType: string; durationMillis: number }[];
+    feedback: { message: string; retryAvailable: boolean } | null;
+  } | null;
+  version: number;
+  expiresAt: string;
+  createdAt: string;
+  completedAt: string | null;
+};
+
 export type ApiErrorBody = {
   code?: string;
   message?: string;

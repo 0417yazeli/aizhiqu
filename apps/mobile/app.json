@@ -46,7 +46,7 @@
       [
         "expo-audio",
         {
-          "microphonePermission": "允许智趣AI学堂使用麦克风，向设计师传达需求。",
+          "microphonePermission": "允许智趣AI学堂使用麦克风，向队友传达游戏情报。",
           "recordAudioAndroid": true
         }
       ]

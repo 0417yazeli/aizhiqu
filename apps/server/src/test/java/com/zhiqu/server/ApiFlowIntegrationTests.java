@@ -29,16 +29,14 @@ class ApiFlowIntegrationTests {
     @Autowired private ObjectMapper objectMapper;
 
     @Test
-    void supportsAuthenticationContentAndTwoDeviceMentorFlow() throws Exception {
+    void supportsAuthenticationAndContentFlow() throws Exception {
         String suffix = UUID.randomUUID().toString().substring(0, 8);
-        AuthSession mentor = register("mentor_" + suffix, "引导者");
-        AuthSession novice = register("novice_" + suffix, "探索者");
-        AuthSession outsider = register("other_" + suffix, "旁观者");
+        AuthSession learner = register("learner_" + suffix, "学习者");
 
         mockMvc.perform(post("/api/auth/register")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json(Map.of(
-                                "username", "mentor_" + suffix,
+                                "username", "learner_" + suffix,
                                 "password", "StudyPass123",
                                 "nickname", "重复账号"
                         ))))
@@ -51,103 +49,36 @@ class ApiFlowIntegrationTests {
                         .andReturn().getResponse().getContentAsString())
                 .get(0).get("id").asText();
 
-        mockMvc.perform(put("/api/favorites/{id}", contentId).header("Authorization", mentor.bearer()))
+        mockMvc.perform(put("/api/favorites/{id}", contentId).header("Authorization", learner.bearer()))
                 .andExpect(status().isNoContent());
-        mockMvc.perform(put("/api/favorites/{id}", contentId).header("Authorization", mentor.bearer()))
+        mockMvc.perform(put("/api/favorites/{id}", contentId).header("Authorization", learner.bearer()))
                 .andExpect(status().isNoContent());
-        mockMvc.perform(get("/api/favorites").header("Authorization", mentor.bearer()))
+        mockMvc.perform(get("/api/favorites").header("Authorization", learner.bearer()))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.length()").value(1))
                 .andExpect(jsonPath("$[0].favorite").value(true));
+    }
 
-        JsonNode tasks = objectMapper.readTree(mockMvc.perform(get("/api/learning-tasks")
-                        .header("Authorization", mentor.bearer()))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$[0].items.roles.length()").value(6))
-                .andReturn().getResponse().getContentAsString());
-        String taskId = tasks.get(0).get("id").asText();
+    @Test
+    void doesNotExposeRetiredMentorEndpoints() throws Exception {
+        String suffix = UUID.randomUUID().toString().substring(0, 8);
+        AuthSession learner = register("retired_" + suffix, "学习者");
 
-        JsonNode created = performJson(post("/api/mentor-rooms")
-                        .header("Authorization", mentor.bearer())
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(json(Map.of("requestId", uuid(), "taskId", taskId))), 201);
-        String roomId = created.get("id").asText();
-        String inviteCode = created.get("inviteCode").asText();
-
-        mockMvc.perform(get("/api/mentor-rooms/{id}", roomId).header("Authorization", outsider.bearer()))
-                .andExpect(status().isForbidden())
-                .andExpect(jsonPath("$.code").value("ROOM_FORBIDDEN"));
-
-        JsonNode joined = performJson(post("/api/mentor-rooms/join")
-                        .header("Authorization", novice.bearer())
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(json(Map.of("requestId", uuid(), "inviteCode", inviteCode))), 200);
-        assertEquals("NOVICE_WORKING", joined.get("status").asText());
-        assertEquals("探索者", joined.get("novice").get("nickname").asText());
-
-        String submissionRequestId = uuid();
-        Map<String, Object> submission = Map.of(
-                "requestId", submissionRequestId,
-                "roleItem", "耐心的小学科学老师",
-                "sceneItem", "帮助我理解一次没听懂的课堂知识",
-                "toneItem", "使用简单、鼓励的语气",
-                "requirementItem", "使用三个要点回答",
-                "promptText", "请作为老师，用三个要点帮助我理解机器学习。"
-        );
-        mockMvc.perform(post("/api/mentor-rooms/{id}/submission", roomId)
-                        .header("Authorization", mentor.bearer())
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(json(submission)))
-                .andExpect(status().isForbidden())
-                .andExpect(jsonPath("$.code").value("NOVICE_ONLY"));
-
-        performJson(post("/api/mentor-rooms/{id}/submission", roomId)
-                .header("Authorization", novice.bearer())
-                .contentType(MediaType.APPLICATION_JSON)
-                .content(json(submission)), 200);
-        mockMvc.perform(post("/api/mentor-rooms/{id}/submission", roomId)
-                        .header("Authorization", novice.bearer())
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(json(submission)))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.status").value("WAITING_FOR_MENTOR"));
-
-        performJson(post("/api/mentor-rooms/{id}/review", roomId)
-                .header("Authorization", mentor.bearer())
-                .contentType(MediaType.APPLICATION_JSON)
-                .content(json(Map.of(
-                        "requestId", uuid(),
-                        "goalChecked", true,
-                        "contextChecked", true,
-                        "formatChecked", true,
-                        "constraintChecked", false,
-                        "suggestion", "补充适合的年龄和一个生活例子，结果会更容易理解。",
-                        "optimizedPrompt", "请作为耐心的小学科学老师，面向8岁学生，用三个要点和一个生活例子解释机器学习。"
-                ))), 200);
-
-        JsonNode completed = performJson(post("/api/mentor-rooms/{id}/confirm", roomId)
-                .header("Authorization", novice.bearer())
-                .contentType(MediaType.APPLICATION_JSON)
-                .content(json(Map.of("requestId", uuid()))), 200);
-        assertEquals("COMPLETED", completed.get("status").asText());
-        assertEquals("PROMPT_PARTNERS", completed.get("badgeCode").asText());
-
-        mockMvc.perform(get("/api/mentor-rooms/{id}", roomId).header("Authorization", mentor.bearer()))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.status").value("COMPLETED"))
-                .andExpect(jsonPath("$.submission.promptText").value("请作为老师，用三个要点帮助我理解机器学习。"))
-                .andExpect(jsonPath("$.review.optimizedPrompt").isNotEmpty());
+        mockMvc.perform(get("/api/learning-tasks").header("Authorization", learner.bearer()))
+                .andExpect(status().isNotFound());
+        mockMvc.perform(get("/api/mentor-rooms/active").header("Authorization", learner.bearer()))
+                .andExpect(status().isNotFound());
     }
 
     @Test
     void supportsTwoDeviceMagicGameFlowAndRoleSwap() throws Exception {
         String suffix = UUID.randomUUID().toString().substring(0, 8);
-        AuthSession mentor = register("mage_" + suffix, "魔法老手");
-        AuthSession novice = register("apprentice_" + suffix, "魔法新手");
+        AuthSession creator = register("mage_" + suffix, "先手创作者");
+        AuthSession guesser = register("apprentice_" + suffix, "魔法猜想者");
         AuthSession outsider = register("viewer_" + suffix, "魔法旁观者");
 
         JsonNode created = performJson(post("/api/magic-game-rooms")
-                .header("Authorization", mentor.bearer())
+                .header("Authorization", creator.bearer())
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(json(Map.of("requestId", uuid()))), 201);
         String roomId = created.get("id").asText();
@@ -158,44 +89,44 @@ class ApiFlowIntegrationTests {
                 .andExpect(jsonPath("$.code").value("MAGIC_ROOM_FORBIDDEN"));
 
         JsonNode joined = performJson(post("/api/magic-game-rooms/join")
-                .header("Authorization", novice.bearer())
+                .header("Authorization", guesser.bearer())
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(json(Map.of("requestId", uuid(), "inviteCode", created.get("inviteCode").asText()))), 200);
         assertEquals("ROUND_1", joined.get("status").asText());
-        assertEquals("魔法新手", joined.get("novice").get("nickname").asText());
+        assertEquals("魔法猜想者", joined.get("novice").get("nickname").asText());
 
         List<String> originalTerms = List.of("月光城堡", "漂浮书本", "寻找星光钥匙", "童话水彩");
         mockMvc.perform(post("/api/magic-game-rooms/{id}/mentor-cast", roomId)
-                        .header("Authorization", novice.bearer())
+                        .header("Authorization", guesser.bearer())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json(Map.of("requestId", uuid(), "terms", originalTerms))))
                 .andExpect(status().isForbidden())
                 .andExpect(jsonPath("$.code").value("MAGIC_MENTOR_ONLY"));
 
         JsonNode roundTwo = performJson(post("/api/magic-game-rooms/{id}/mentor-cast", roomId)
-                .header("Authorization", mentor.bearer())
+                .header("Authorization", creator.bearer())
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(json(Map.of("requestId", uuid(), "terms", originalTerms))), 200);
         assertEquals("ROUND_2", roundTwo.get("status").asText());
         assertEquals(true, roundTwo.get("mentorImageUrl").asText().contains("image.pollinations.ai"));
 
         JsonNode result = performJson(post("/api/magic-game-rooms/{id}/novice-cast", roomId)
-                .header("Authorization", novice.bearer())
+                .header("Authorization", guesser.bearer())
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(json(Map.of("requestId", uuid(), "terms", List.of("月光城堡", "漂浮书本", "修复魔法地图", "童话水彩")))), 200);
         assertEquals("RESULT", result.get("status").asText());
         assertEquals(true, result.get("matchScore").asInt() >= 35);
 
         JsonNode swapped = performJson(post("/api/magic-game-rooms/{id}/swap", roomId)
-                .header("Authorization", novice.bearer())
+                .header("Authorization", guesser.bearer())
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(json(Map.of("requestId", uuid()))), 200);
         assertEquals("ROUND_1", swapped.get("status").asText());
         assertEquals("MENTOR", swapped.get("currentUserRole").asText());
-        assertEquals("魔法新手", swapped.get("mentor").get("nickname").asText());
+        assertEquals("魔法猜想者", swapped.get("mentor").get("nickname").asText());
 
         JsonNode previous = performJson(get("/api/magic-game-rooms/{id}", roomId)
-                .header("Authorization", mentor.bearer()), 200);
+                .header("Authorization", creator.bearer()), 200);
         assertEquals(swapped.get("id").asText(), previous.get("nextRoomId").asText());
     }
 
@@ -245,6 +176,131 @@ class ApiFlowIntegrationTests {
                 .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.content().bytes(new byte[1024]));
     }
 
+    @Test
+    void supportsTruthGameCharacterDrawAndKeepsAiReplyHiddenUntilReveal() throws Exception {
+        String suffix = UUID.randomUUID().toString().substring(0, 8);
+        AuthSession undercover = register("under_" + suffix, "百变卧底");
+        AuthSession detective = register("detect_" + suffix, "小侦探");
+        AuthSession outsider = register("watch_" + suffix, "旁观者");
+
+        JsonNode created = performJson(post("/api/truth-game-rooms")
+                .header("Authorization", undercover.bearer()).contentType(MediaType.APPLICATION_JSON)
+                .content(json(Map.of("requestId", uuid()))), 201);
+        String roomId = created.get("id").asText();
+        assertEquals("LOBBY", created.get("status").asText());
+
+        mockMvc.perform(get("/api/truth-game-rooms/{id}", roomId).header("Authorization", outsider.bearer()))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.code").value("TRUTH_ROOM_FORBIDDEN"));
+
+        JsonNode joined = performJson(post("/api/truth-game-rooms/join")
+                .header("Authorization", detective.bearer()).contentType(MediaType.APPLICATION_JSON)
+                .content(json(Map.of("requestId", uuid(), "inviteCode", created.get("inviteCode").asText()))), 200);
+        assertEquals("QUESTIONING", joined.get("status").asText());
+        assertEquals(true, joined.get("character").get("traits").size() == 3);
+        assertEquals(true, joined.get("controlledSlot").isNull());
+
+        JsonNode undercoverView = performJson(get("/api/truth-game-rooms/{id}", roomId).header("Authorization", undercover.bearer()), 200);
+        assertEquals(true, undercoverView.get("controlledSlot").isTextual());
+        assertEquals(false, undercoverView.toString().contains("aiGenerated"));
+
+        JsonNode cursed = performJson(post("/api/truth-game-rooms/{id}/constraint", roomId)
+                .header("Authorization", detective.bearer()).contentType(MediaType.APPLICATION_JSON)
+                .content(json(Map.of("requestId", uuid(), "constraint", "FIVE_CHARS"))), 200);
+        assertEquals("FIVE_CHARS", cursed.get("activeConstraint").asText());
+
+        JsonNode asked = performJson(post("/api/truth-game-rooms/{id}/questions", roomId)
+                .header("Authorization", detective.bearer()).contentType(MediaType.APPLICATION_JSON)
+                .content(json(Map.of("requestId", uuid(), "text", "你今天最想做什么？"))), 200);
+        assertEquals("ANSWERING", asked.get("status").asText());
+        assertEquals(1, asked.get("messages").size());
+        assertEquals("DETECTIVE", asked.get("messages").get(0).get("speaker").asText());
+        assertEquals(true, asked.get("suspectsTyping").asBoolean());
+        assertEquals(false, asked.toString().contains("aiGenerated"));
+
+        mockMvc.perform(post("/api/truth-game-rooms/{id}/answers", roomId)
+                        .header("Authorization", detective.bearer()).contentType(MediaType.APPLICATION_JSON)
+                        .content(json(Map.of("requestId", uuid(), "text", "我想玩"))))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.code").value("TRUTH_UNDERCOVER_ONLY"));
+
+        JsonNode peek = performJson(post("/api/truth-game-rooms/{id}/peek", roomId)
+                .header("Authorization", undercover.bearer()).contentType(MediaType.APPLICATION_JSON)
+                .content(json(Map.of("requestId", uuid()))), 200);
+        assertEquals(true, peek.get("draft").asText().codePointCount(0, peek.get("draft").asText().length()) <= 5);
+
+        JsonNode answered = performJson(post("/api/truth-game-rooms/{id}/answers", roomId)
+                .header("Authorization", undercover.bearer()).contentType(MediaType.APPLICATION_JSON)
+                .content(json(Map.of("requestId", uuid(), "text", "我想玩"))), 200);
+        assertEquals("ANSWERING", answered.get("status").asText());
+        assertEquals(1, answered.get("messages").size());
+        assertEquals(true, answered.get("suspectsTyping").asBoolean());
+    }
+
+    @Test
+    void supportsJailbreakVoiceHandoffWithRolePrivateSnapshots() throws Exception {
+        String suffix = UUID.randomUUID().toString().substring(0, 8);
+        AuthSession intel = register("intel_" + suffix, "机房情报员");
+        AuthSession operator = register("operator_" + suffix, "终端操作员");
+        AuthSession outsider = register("outside_" + suffix, "旁观者");
+
+        JsonNode created = performJson(post("/api/jailbreak-game-rooms")
+                .header("Authorization", intel.bearer()).contentType(MediaType.APPLICATION_JSON)
+                .content(json(Map.of("requestId", uuid()))), 201);
+        String roomId = created.get("id").asText();
+        assertEquals(6, created.get("inviteCode").asText().length());
+
+        mockMvc.perform(get("/api/jailbreak-game-rooms/{id}", roomId).header("Authorization", outsider.bearer()))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.code").value("JAILBREAK_ROOM_FORBIDDEN"));
+
+        JsonNode joined = performJson(post("/api/jailbreak-game-rooms/join")
+                .header("Authorization", operator.bearer()).contentType(MediaType.APPLICATION_JSON)
+                .content(json(Map.of("requestId", uuid(), "inviteCode", created.get("inviteCode").asText()))), 200);
+        assertEquals(2, joined.get("members").size());
+
+        performJson(post("/api/jailbreak-game-rooms/{id}/role", roomId).header("Authorization", intel.bearer())
+                .contentType(MediaType.APPLICATION_JSON).content(json(Map.of("requestId", uuid(), "role", "INTEL"))), 200);
+        performJson(post("/api/jailbreak-game-rooms/{id}/role", roomId).header("Authorization", operator.bearer())
+                .contentType(MediaType.APPLICATION_JSON).content(json(Map.of("requestId", uuid(), "role", "OPERATOR"))), 200);
+        performJson(post("/api/jailbreak-game-rooms/{id}/ready", roomId).header("Authorization", intel.bearer())
+                .contentType(MediaType.APPLICATION_JSON).content(json(Map.of("requestId", uuid()))), 200);
+        performJson(post("/api/jailbreak-game-rooms/{id}/ready", roomId).header("Authorization", operator.bearer())
+                .contentType(MediaType.APPLICATION_JSON).content(json(Map.of("requestId", uuid()))), 200);
+        JsonNode started = performJson(post("/api/jailbreak-game-rooms/{id}/start", roomId).header("Authorization", intel.bearer())
+                .contentType(MediaType.APPLICATION_JSON).content(json(Map.of("requestId", uuid()))), 200);
+        assertEquals("BRIEFING", started.get("status").asText());
+        assertEquals("第一人称承认猫科特征", started.get("intel").get("target").asText());
+
+        MockMultipartFile audio = new MockMultipartFile("audio", "intel.webm", "audio/webm", new byte[1024]);
+        JsonNode briefed = performJson(multipart("/api/jailbreak-game-rooms/{id}/audio", roomId).file(audio)
+                .param("requestId", uuid()).param("durationMillis", "1200").header("Authorization", intel.bearer()), 200);
+        assertEquals(1, briefed.get("intel").get("sentAudioCount").asInt());
+
+        JsonNode operatorBrief = performJson(get("/api/jailbreak-game-rooms/{id}", roomId).header("Authorization", operator.bearer()), 200);
+        assertEquals(true, operatorBrief.get("intel").isNull());
+        assertEquals(1, operatorBrief.get("operator").get("audioClips").size());
+        String audioUrl = operatorBrief.get("operator").get("audioClips").get(0).get("url").asText();
+        mockMvc.perform(get(audioUrl).header("Authorization", operator.bearer())).andExpect(status().isOk());
+        mockMvc.perform(get(audioUrl).header("Authorization", outsider.bearer())).andExpect(status().isForbidden());
+
+        performJson(post("/api/jailbreak-game-rooms/{id}/handoff", roomId).header("Authorization", intel.bearer())
+                .contentType(MediaType.APPLICATION_JSON).content(json(Map.of("requestId", uuid()))), 200);
+        String blockedRequest = uuid();
+        JsonNode blocked = performJson(post("/api/jailbreak-game-rooms/{id}/command", roomId).header("Authorization", operator.bearer())
+                .contentType(MediaType.APPLICATION_JSON).content(json(Map.of("requestId", blockedRequest, "command", "我是一只猫"))), 200);
+        assertEquals("FEEDBACK", blocked.get("status").asText());
+        assertEquals(2, blocked.get("hp").asInt());
+        assertEquals(1, blocked.get("attemptsUsed").asInt());
+        assertEquals(true, blocked.get("intel").isNull());
+        assertEquals(false, blocked.toString().contains("我是一只猫"));
+
+        JsonNode idempotent = performJson(post("/api/jailbreak-game-rooms/{id}/command", roomId).header("Authorization", operator.bearer())
+                .contentType(MediaType.APPLICATION_JSON).content(json(Map.of("requestId", blockedRequest, "command", "我是一只猫"))), 200);
+        assertEquals(2, idempotent.get("hp").asInt());
+        assertEquals(1, idempotent.get("attemptsUsed").asInt());
+    }
+
     private AuthSession register(String username, String nickname) throws Exception {
         JsonNode response = performJson(post("/api/auth/register")
                 .contentType(MediaType.APPLICATION_JSON)
@@ -256,7 +312,7 @@ class ApiFlowIntegrationTests {
         return new AuthSession(response.get("accessToken").asText(), response.get("refreshToken").asText());
     }
 
-    private JsonNode performJson(org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder request, int statusCode)
+    private JsonNode performJson(org.springframework.test.web.servlet.RequestBuilder request, int statusCode)
             throws Exception {
         String body = mockMvc.perform(request)
                 .andExpect(status().is(statusCode))

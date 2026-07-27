@@ -1,7 +1,6 @@
 package com.zhiqu.server.magic;
 
 import com.zhiqu.server.auth.AuthDtos.UserResponse;
-import com.zhiqu.server.mentor.RoomRole;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
@@ -34,7 +33,7 @@ public final class MagicGameDtos {
             String id,
             String inviteCode,
             MagicGameStatus status,
-            RoomRole currentUserRole,
+            MagicGameRole currentUserRole,
             UserResponse mentor,
             UserResponse novice,
             List<String> mentorTerms,

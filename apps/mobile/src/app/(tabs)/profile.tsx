@@ -4,9 +4,10 @@ import Bookmark from 'lucide-react-native/icons/bookmark';
 import Clock3 from 'lucide-react-native/icons/clock-3';
 import LogOut from 'lucide-react-native/icons/log-out';
 import UserRound from 'lucide-react-native/icons/user-round';
-import { Alert, StyleSheet, Text, View } from 'react-native';
+import { useState } from 'react';
+import { Alert, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { AppButton, ContentCard, EmptyState, ErrorState, LoadingState, PageHeader, Screen, SectionHeader } from '@/components/ui';
+import { ContentCard, EmptyState, ErrorState, LoadingState, PageHeader, Screen, SectionHeader } from '@/components/ui';
 import { Colors, Space } from '@/constants/design';
 import { apiRequest } from '@/lib/api';
 import type { ContentSummary, HistoryItem, User } from '@/lib/types';
@@ -14,25 +15,42 @@ import { useSession } from '@/providers/session-provider';
 
 export default function ProfileScreen() {
   const { logout } = useSession();
+  const [loggingOut, setLoggingOut] = useState(false);
   const queryClient = useQueryClient();
   const me = useQuery({ queryKey: ['me'], queryFn: () => apiRequest<User>('/api/users/me') });
   const favorites = useQuery({ queryKey: ['favorites'], queryFn: () => apiRequest<ContentSummary[]>('/api/favorites') });
   const history = useQuery({ queryKey: ['history'], queryFn: () => apiRequest<HistoryItem[]>('/api/history') });
 
+  async function performLogout() {
+    if (loggingOut) return;
+    setLoggingOut(true);
+    try {
+      await logout();
+      queryClient.clear();
+      router.replace('/login');
+    } finally {
+      setLoggingOut(false);
+    }
+  }
+
   function confirmLogout() {
+    if (Platform.OS === 'web') {
+      if (window.confirm('确认退出当前账号吗？')) void performLogout();
+      return;
+    }
     Alert.alert('退出登录', '确认退出当前账号吗？', [
       { text: '取消', style: 'cancel' },
-      { text: '退出', style: 'destructive', onPress: async () => {
-        await logout();
-        queryClient.clear();
-        router.replace('/login');
-      } },
+      { text: '退出', style: 'destructive', onPress: () => void performLogout() },
     ]);
   }
 
   return (
     <Screen>
-      <PageHeader title="我的" subtitle="学习记录会跟随账号在不同设备同步" />
+      <PageHeader title="我的" subtitle="学习记录会跟随账号在不同设备同步" action={
+        <Pressable accessibilityRole="button" accessibilityLabel="退出登录" disabled={loggingOut} onPress={confirmLogout} style={({ pressed }) => [styles.logoutButton, (pressed || loggingOut) && styles.logoutButtonPressed]}>
+          <LogOut size={20} color={Colors.red} />
+        </Pressable>
+      } />
       <View style={styles.profileBand}>
         <View style={styles.avatar}><UserRound size={28} color={Colors.primary} /></View>
         <View style={styles.profileCopy}>
@@ -54,8 +72,6 @@ export default function ProfileScreen() {
           <ContentCard key={entry.content.id} item={entry.content} onPress={() => router.push(`/content/${entry.content.id}`)} />
         )) : <EmptyState title="暂无学习记录" />}
       </View>
-
-      <AppButton label="退出登录" icon={LogOut} onPress={confirmLogout} variant="danger" />
     </Screen>
   );
 }
@@ -67,4 +83,6 @@ const styles = StyleSheet.create({
   profileCopy: { flex: 1, gap: 2 },
   nickname: { color: Colors.text, fontSize: 20, lineHeight: 26, fontWeight: '800' },
   username: { color: Colors.textMuted, fontSize: 14, lineHeight: 20 },
+  logoutButton: { width: 42, height: 42, borderRadius: 8, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: Colors.red, backgroundColor: Colors.redSoft },
+  logoutButtonPressed: { opacity: 0.55 },
 });

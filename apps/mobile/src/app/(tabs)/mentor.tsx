@@ -4,6 +4,8 @@ import BriefcaseBusiness from 'lucide-react-native/icons/briefcase-business';
 import DoorOpen from 'lucide-react-native/icons/door-open';
 import Play from 'lucide-react-native/icons/play';
 import Plus from 'lucide-react-native/icons/plus';
+import Search from 'lucide-react-native/icons/search';
+import ShieldAlert from 'lucide-react-native/icons/shield-alert';
 import UsersRound from 'lucide-react-native/icons/users-round';
 import WandSparkles from 'lucide-react-native/icons/wand-sparkles';
 import { useState } from 'react';
@@ -15,7 +17,9 @@ import { Colors, Radius, Space } from '@/constants/design';
 import { roomStatusLabels, roomStatusTone, shouldPollRoom } from '@/lib/mentor';
 import { shouldPollMagicRoom } from '@/lib/magic-game';
 import { shouldPollBlindBoxRoom } from '@/lib/blind-box';
-import type { BlindBoxSnapshot, LearningTask, MagicGameSnapshot, RoomSnapshot } from '@/lib/types';
+import { shouldPollTruthGameRoom } from '@/lib/truth-game';
+import { shouldPollJailbreakRoom } from '@/lib/jailbreak-game';
+import type { BlindBoxSnapshot, JailbreakGameSnapshot, LearningTask, MagicGameSnapshot, RoomSnapshot, TruthGameSnapshot } from '@/lib/types';
 
 type Mode = 'create' | 'join';
 
@@ -39,6 +43,16 @@ export default function MentorTabScreen() {
     queryKey: ['blind-box-room', 'active'],
     queryFn: () => apiRequest<BlindBoxSnapshot | null>('/api/blind-box-rooms/active'),
     refetchInterval: (query) => shouldPollBlindBoxRoom(query.state.data) ? 2000 : false,
+  });
+  const activeTruthGameRoom = useQuery({
+    queryKey: ['truth-game-room', 'active'],
+    queryFn: () => apiRequest<TruthGameSnapshot | null>('/api/truth-game-rooms/active'),
+    refetchInterval: (query) => shouldPollTruthGameRoom(query.state.data) ? 2000 : false,
+  });
+  const activeJailbreakRoom = useQuery({
+    queryKey: ['jailbreak-game-room', 'active'],
+    queryFn: () => apiRequest<JailbreakGameSnapshot | null>('/api/jailbreak-game-rooms/active'),
+    refetchInterval: (query) => shouldPollJailbreakRoom(query.state.data) ? 2000 : false,
   });
 
   const createRoom = useMutation({
@@ -70,8 +84,8 @@ export default function MentorTabScreen() {
     setError(caught instanceof ApiClientError ? caught.message : '操作失败，请检查网络');
   }
 
-  if (activeRoom.isLoading || activeMagicRoom.isLoading || activeBlindBoxRoom.isLoading || tasks.isLoading) return <Screen><LoadingState /></Screen>;
-  if (activeRoom.isError || activeMagicRoom.isError || activeBlindBoxRoom.isError || tasks.isError) return <Screen><ErrorState onRetry={() => { activeRoom.refetch(); activeMagicRoom.refetch(); activeBlindBoxRoom.refetch(); tasks.refetch(); }} /></Screen>;
+  if (activeRoom.isLoading || activeMagicRoom.isLoading || activeBlindBoxRoom.isLoading || activeTruthGameRoom.isLoading || activeJailbreakRoom.isLoading || tasks.isLoading) return <Screen><LoadingState /></Screen>;
+  if (activeRoom.isError || activeMagicRoom.isError || activeBlindBoxRoom.isError || activeTruthGameRoom.isError || activeJailbreakRoom.isError || tasks.isError) return <Screen><ErrorState onRetry={() => { activeRoom.refetch(); activeMagicRoom.refetch(); activeBlindBoxRoom.refetch(); activeTruthGameRoom.refetch(); activeJailbreakRoom.refetch(); tasks.refetch(); }} /></Screen>;
 
   return (
     <Screen>
@@ -141,6 +155,28 @@ export default function MentorTabScreen() {
         <Text style={styles.explanation}>两位真实账号分别扮演需求沟通师和 AI 咒语师，最后由甲方验收成图。</Text>
         <AppButton label={activeBlindBoxRoom.data ? '继续盲盒对局' : '进入盲盒流水线'} icon={BriefcaseBusiness} onPress={() => router.push(activeBlindBoxRoom.data ? `/blind-box/${activeBlindBoxRoom.data.id}` : '/blind-box')} variant="secondary" />
       </View>
+      <View style={styles.truthBand}>
+        <View style={styles.flowHeading}>
+          <View style={styles.truthIcon}><Search size={24} color="#6A5435" /></View>
+          <View style={styles.flowCopy}>
+            <Text style={styles.flowTitle}>真假孙悟空</Text>
+            <Text style={styles.flowDetail}>{activeTruthGameRoom.data ? '继续百变角色探案对局' : '系统抽角色，五轮问答找出AI'}</Text>
+          </View>
+        </View>
+        <Text style={styles.explanation}>两位真人分别扮演卧底和侦探，AI会藏在两名嫌疑人中。</Text>
+        <AppButton label={activeTruthGameRoom.data ? '继续探案' : '进入探案聊天室'} icon={Search} onPress={() => router.push(activeTruthGameRoom.data ? `/truth-game/${activeTruthGameRoom.data.id}` : '/truth-game')} variant="secondary" />
+      </View>
+      <View style={styles.jailbreakBand}>
+        <View style={styles.flowHeading}>
+          <View style={styles.jailbreakIcon}><ShieldAlert size={24} color="#D8FF6B" /></View>
+          <View style={styles.flowCopy}>
+            <Text style={styles.jailbreakTitle}>越狱大作战：黑客与保安</Text>
+            <Text style={styles.jailbreakDetail}>{activeJailbreakRoom.data ? '继续单向语音安全挑战' : '情报员传话，操作员破解虚构机房'}</Text>
+          </View>
+        </View>
+        <Text style={styles.explanation}>两台设备用邀请码组队。情报员看见线索并录音，操作员只靠语音输入终端命令。</Text>
+        <AppButton label={activeJailbreakRoom.data ? '继续越狱大作战' : '进入机房'} icon={ShieldAlert} onPress={() => router.push(activeJailbreakRoom.data ? `/jailbreak-game/${activeJailbreakRoom.data.id}` : '/jailbreak-game')} variant="secondary" />
+      </View>
       {error ? <Text style={styles.error}>{error}</Text> : null}
     </Screen>
   );
@@ -163,5 +199,11 @@ const styles = StyleSheet.create({
   magicIcon: { width: 48, height: 48, borderRadius: 8, backgroundColor: Colors.surface, alignItems: 'center', justifyContent: 'center' },
   blindBoxBand: { gap: Space.lg, padding: Space.lg, backgroundColor: '#FFF0E7', borderWidth: 1, borderColor: '#E7C4B6', borderRadius: Radius.md },
   blindBoxIcon: { width: 48, height: 48, borderRadius: 8, backgroundColor: Colors.surface, alignItems: 'center', justifyContent: 'center' },
+  truthBand: { gap: Space.lg, padding: Space.lg, backgroundColor: '#F4F0E3', borderWidth: 1, borderColor: '#D9C99E', borderRadius: Radius.md },
+  truthIcon: { width: 48, height: 48, borderRadius: 8, backgroundColor: '#FFE14C', alignItems: 'center', justifyContent: 'center' },
+  jailbreakBand: { gap: Space.lg, padding: Space.lg, backgroundColor: '#151B1B', borderWidth: 1, borderColor: '#48634D', borderRadius: Radius.md },
+  jailbreakIcon: { width: 48, height: 48, borderRadius: 8, backgroundColor: '#26382A', alignItems: 'center', justifyContent: 'center' },
+  jailbreakTitle: { color: '#F2FFF1', fontSize: 20, lineHeight: 26, fontWeight: '800' },
+  jailbreakDetail: { color: '#B4C7B6', fontSize: 14, lineHeight: 20 },
   error: { color: Colors.red, fontSize: 14, lineHeight: 20 },
 });

@@ -25,7 +25,7 @@ import java.util.List;
 import java.util.Map;
 
 @Configuration
-@EnableConfigurationProperties({SecurityProperties.class, AiProperties.class, MediaProperties.class})
+@EnableConfigurationProperties({SecurityProperties.class, AiProperties.class, DeepSeekProperties.class, MediaProperties.class})
 public class SecurityConfig {
 
     @Bean
@@ -39,7 +39,7 @@ public class SecurityConfig {
                 .cors(cors -> {})
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/auth/**", "/actuator/health", "/error", "/ws/blind-box").permitAll()
+                        .requestMatchers("/api/auth/**", "/actuator/health", "/error", "/ws/blind-box", "/ws/truth-game", "/ws/jailbreak-game").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/categories", "/api/contents", "/api/contents/**").permitAll()
                         .anyRequest().authenticated())
                 .exceptionHandling(errors -> errors.authenticationEntryPoint((request, response, exception) -> {

@@ -39,6 +39,10 @@ export default function RootLayout() {
               <Stack.Screen name="magic/[id]" options={{ headerShown: false }} />
               <Stack.Screen name="blind-box/index" options={{ headerShown: false }} />
               <Stack.Screen name="blind-box/[id]" options={{ headerShown: false }} />
+              <Stack.Screen name="truth-game/index" options={{ headerShown: false }} />
+              <Stack.Screen name="truth-game/[id]" options={{ headerShown: false }} />
+              <Stack.Screen name="jailbreak-game/index" options={{ headerShown: false }} />
+              <Stack.Screen name="jailbreak-game/[id]" options={{ headerShown: false }} />
             </Stack>
           </SessionProvider>
         </QueryClientProvider>
