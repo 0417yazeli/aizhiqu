@@ -1,8 +1,8 @@
 openapi: 3.1.0
 info:
   title: 智趣AI学堂 API
-  version: 0.1.0
-  description: V0.1 比赛版的客户端与服务端契约。
+  version: 1.0.0
+  description: V0.1 比赛发布候选版的正式客户端与服务端契约。旧师徒接口仅用于迁移兼容，不进入发布客户端。
 servers:
   - url: http://localhost:8080
     description: 本地开发
@@ -12,13 +12,23 @@ tags:
   - name: Users
     description: 当前用户信息
   - name: Contents
-    description: 分类、内容、收藏和历史
+    description: 视频课程、分类、搜索、收藏、进度、字幕、大纲和节点题
+  - name: Rewards
+    description: 经验账本、等级和徽章
+  - name: Games
+    description: 游戏大厅、课程关联和通用结果
+  - name: MagicGameRooms
+    description: AI 魔法传声筒双人房间
   - name: LearningTasks
-    description: 可参与的学习关卡
+    description: 已废止师徒关卡，仅迁移兼容
   - name: MentorRooms
-    description: 双设备师徒房间和状态流转
+    description: 已废止师徒房间，仅迁移兼容，V0.1 客户端不得调用
   - name: BlindBoxRooms
     description: AI 盲盒流水线双人房间、媒体和验收状态机
+  - name: TruthGameRooms
+    description: 真假角色推理双人房间、角色私有信息和结算
+  - name: JailbreakGameRooms
+    description: 越狱大作战双人房间、单向语音和安全沙盒结算
 paths:
   /api/auth/register:
     post:
@@ -112,6 +122,39 @@ paths:
                 $ref: '#/components/schemas/User'
         '401':
           $ref: '#/components/responses/Unauthorized'
+    delete:
+      tags: [Users]
+      operationId: deleteCurrentUser
+      summary: 注销账号并启动个人数据删除
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DeleteAccountRequest'
+      responses:
+        '204':
+          description: 注销完成；全部会话已撤销，重复请求仍成功
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /api/users/me/preferences:
+    put:
+      tags: [Users]
+      operationId: updateCurrentUserPreferences
+      summary: 更新学段和舒适显示偏好
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdatePreferencesRequest'
+      responses:
+        '200':
+          description: 更新后的偏好
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserPreferences'
   /api/categories:
     get:
       tags: [Contents]
@@ -132,7 +175,8 @@ paths:
       tags: [Contents]
       operationId: listContents
       summary: 获取内容列表
-      security: []
+      security:
+        - bearerAuth: []
       parameters:
         - in: query
           name: type
@@ -143,6 +187,11 @@ paths:
           description: 分类 slug
           schema:
             type: string
+        - in: query
+          name: stage
+          required: true
+          schema:
+            $ref: '#/components/schemas/StudentStage'
         - in: query
           name: sort
           schema:
@@ -163,7 +212,8 @@ paths:
       tags: [Contents]
       operationId: getContent
       summary: 获取内容详情
-      security: []
+      security:
+        - bearerAuth: []
       parameters:
         - $ref: '#/components/parameters/ContentId'
       responses:
@@ -175,6 +225,69 @@ paths:
                 $ref: '#/components/schemas/ContentDetail'
         '404':
           $ref: '#/components/responses/NotFound'
+  /api/contents/{contentId}/playback:
+    get:
+      tags: [Contents]
+      operationId: getContentPlayback
+      summary: 获取短期云点播凭证与字幕轨
+      parameters:
+        - $ref: '#/components/parameters/ContentId'
+      responses:
+        '200':
+          description: 短期播放信息，不返回永久源文件地址
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PlaybackResponse'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          description: 视频正在转码或暂不可播放
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+  /api/search/contents:
+    get:
+      tags: [Contents]
+      operationId: searchContents
+      summary: 按自然语言、标签和学段搜索课程
+      parameters:
+        - in: query
+          name: q
+          required: true
+          schema: { type: string, minLength: 1, maxLength: 120 }
+        - in: query
+          name: stage
+          required: true
+          schema: { $ref: '#/components/schemas/StudentStage' }
+      responses:
+        '200':
+          description: 搜索结果；AI超时时 fallbackMode 为 KEYWORD
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SearchResponse'
+  /api/learning/home:
+    get:
+      tags: [Contents]
+      operationId: getLearningHome
+      summary: 获取首页与学习页所需的审核聚合数据
+      parameters:
+        - in: query
+          name: stage
+          required: true
+          schema: { $ref: '#/components/schemas/StudentStage' }
+        - in: query
+          name: category
+          schema: { type: string }
+      responses:
+        '200':
+          description: 今日知识、精选、最新、分类进度和继续学习
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LearningHomeResponse'
   /api/favorites:
     get:
       tags: [Contents]
@@ -236,11 +349,122 @@ paths:
             schema:
               $ref: '#/components/schemas/HistoryUpdateRequest'
       responses:
-        '204':
-          description: 已更新
+        '200':
+          description: 单调更新后的进度与服务端奖励确认
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ProgressUpdateResponse' }
+  /api/quizzes/{quizId}/attempts:
+    post:
+      tags: [Contents]
+      operationId: submitQuizAttempt
+      summary: 提交节点题答案并返回审核解释
+      parameters:
+        - in: path
+          name: quizId
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QuizAttemptRequest'
+      responses:
+        '200':
+          description: 判题结果；相同 requestId 返回相同结果
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QuizAttemptResponse'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /api/wrong-answers:
+    get:
+      tags: [Contents]
+      operationId: listWrongAnswers
+      summary: 获取当前账号错题本
+      parameters:
+        - in: query
+          name: status
+          schema:
+            type: string
+            enum: [ALL, UNMASTERED, MASTERED]
+            default: ALL
+      responses:
+        '200':
+          description: 按最近答错时间排序
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/WrongAnswerItem' }
+  /api/rewards/summary:
+    get:
+      tags: [Rewards]
+      operationId: getRewardSummary
+      summary: 获取等级、经验和徽章汇总
+      responses:
+        '200':
+          description: 当前账号成长信息
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RewardSummary'
+  /api/rewards/ledger:
+    get:
+      tags: [Rewards]
+      operationId: listRewardLedger
+      summary: 获取最近经验来源
+      parameters:
+        - in: query
+          name: limit
+          schema: { type: integer, minimum: 1, maximum: 50, default: 20 }
+      responses:
+        '200':
+          description: 最近经验账目
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/XpLedgerItem' }
+  /api/games:
+    get:
+      tags: [Games]
+      operationId: listGames
+      summary: 获取四个已启用游戏及关联课程
+      responses:
+        '200':
+          description: 游戏大厅数据
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/GameCatalogItem' }
+  /api/games/{gameCode}/rooms/{roomId}/reward:
+    get:
+      tags: [Games]
+      operationId: getGameRoomReward
+      summary: 获取当前成员在已结算游戏中的奖励结果
+      parameters:
+        - in: path
+          name: gameCode
+          required: true
+          schema: { type: string, enum: [MAGIC, BLIND_BOX, TRUTH, JAILBREAK] }
+        - $ref: '#/components/parameters/RoomId'
+      responses:
+        '200':
+          description: 奖励、知识解释与关联课程；重复读取不重复发奖
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/GameRewardResponse' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
   /api/learning-tasks:
     get:
       tags: [LearningTasks]
+      deprecated: true
+      x-release-status: REMOVED_FROM_V0_1
       operationId: listLearningTasks
       summary: 获取学习关卡
       responses:
@@ -255,6 +479,8 @@ paths:
   /api/mentor-rooms:
     post:
       tags: [MentorRooms]
+      deprecated: true
+      x-release-status: REMOVED_FROM_V0_1
       operationId: createMentorRoom
       summary: 创建师徒房间
       requestBody:
@@ -279,6 +505,8 @@ paths:
   /api/mentor-rooms/active:
     get:
       tags: [MentorRooms]
+      deprecated: true
+      x-release-status: REMOVED_FROM_V0_1
       operationId: getActiveRoom
       summary: 获取当前进行中房间
       responses:
@@ -293,6 +521,8 @@ paths:
   /api/mentor-rooms/join:
     post:
       tags: [MentorRooms]
+      deprecated: true
+      x-release-status: REMOVED_FROM_V0_1
       operationId: joinMentorRoom
       summary: 使用邀请码加入房间
       requestBody:
@@ -315,6 +545,8 @@ paths:
   /api/mentor-rooms/{roomId}:
     get:
       tags: [MentorRooms]
+      deprecated: true
+      x-release-status: REMOVED_FROM_V0_1
       operationId: getMentorRoom
       summary: 获取师徒房间快照
       parameters:
@@ -330,6 +562,8 @@ paths:
           $ref: '#/components/responses/Forbidden'
     delete:
       tags: [MentorRooms]
+      deprecated: true
+      x-release-status: REMOVED_FROM_V0_1
       operationId: cancelMentorRoom
       summary: 取消师徒房间
       parameters:
@@ -344,6 +578,8 @@ paths:
   /api/mentor-rooms/{roomId}/submission:
     post:
       tags: [MentorRooms]
+      deprecated: true
+      x-release-status: REMOVED_FROM_V0_1
       operationId: submitNoviceWork
       summary: 提交新手提示词
       parameters:
@@ -366,6 +602,8 @@ paths:
   /api/mentor-rooms/{roomId}/review:
     post:
       tags: [MentorRooms]
+      deprecated: true
+      x-release-status: REMOVED_FROM_V0_1
       operationId: submitMentorReview
       summary: 提交老手指导
       parameters:
@@ -388,6 +626,8 @@ paths:
   /api/mentor-rooms/{roomId}/confirm:
     post:
       tags: [MentorRooms]
+      deprecated: true
+      x-release-status: REMOVED_FROM_V0_1
       operationId: confirmMentorResult
       summary: 确认师徒任务完成
       parameters:
@@ -407,7 +647,7 @@ paths:
                 $ref: '#/components/schemas/RoomSnapshot'
   /api/magic-game-rooms:
     post:
-      tags: [MentorRooms]
+      tags: [MagicGameRooms]
       operationId: createMagicGameRoom
       summary: 创建 AI 魔法传声筒房间
       requestBody:
@@ -425,7 +665,7 @@ paths:
                 $ref: '#/components/schemas/MagicGameSnapshot'
   /api/magic-game-rooms/active:
     get:
-      tags: [MentorRooms]
+      tags: [MagicGameRooms]
       operationId: getActiveMagicGameRoom
       summary: 获取当前魔法对局
       responses:
@@ -439,7 +679,7 @@ paths:
                   - type: 'null'
   /api/magic-game-rooms/join:
     post:
-      tags: [MentorRooms]
+      tags: [MagicGameRooms]
       operationId: joinMagicGameRoom
       summary: 使用邀请码加入魔法对局
       requestBody:
@@ -457,7 +697,7 @@ paths:
                 $ref: '#/components/schemas/MagicGameSnapshot'
   /api/magic-game-rooms/{roomId}:
     get:
-      tags: [MentorRooms]
+      tags: [MagicGameRooms]
       operationId: getMagicGameRoom
       summary: 获取魔法房间快照
       parameters:
@@ -470,7 +710,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/MagicGameSnapshot'
     delete:
-      tags: [MentorRooms]
+      tags: [MagicGameRooms]
       operationId: cancelMagicGameRoom
       summary: 取消魔法房间
       parameters:
@@ -484,7 +724,7 @@ paths:
                 $ref: '#/components/schemas/MagicGameSnapshot'
   /api/magic-game-rooms/{roomId}/mentor-cast:
     post:
-      tags: [MentorRooms]
+      tags: [MagicGameRooms]
       operationId: castMagicOriginal
       summary: 老手施放原图魔法
       parameters:
@@ -504,7 +744,7 @@ paths:
                 $ref: '#/components/schemas/MagicGameSnapshot'
   /api/magic-game-rooms/{roomId}/novice-cast:
     post:
-      tags: [MentorRooms]
+      tags: [MagicGameRooms]
       operationId: castMagicGuess
       summary: 新手施放猜词魔法
       parameters:
@@ -524,7 +764,7 @@ paths:
                 $ref: '#/components/schemas/MagicGameSnapshot'
   /api/magic-game-rooms/{roomId}/swap:
     post:
-      tags: [MentorRooms]
+      tags: [MagicGameRooms]
       operationId: swapMagicGameRoles
       summary: 互换角色开始下一局
       parameters:
@@ -743,6 +983,383 @@ paths:
             audio/mp4: { schema: { type: string, format: binary } }
             image/jpeg: { schema: { type: string, format: binary } }
         '403': { $ref: '#/components/responses/Forbidden' }
+  /api/truth-game-rooms:
+    post:
+      tags: [TruthGameRooms]
+      operationId: createTruthGameRoom
+      summary: 创建真假角色推理房间
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/IdempotentRequest' }
+      responses:
+        '201':
+          description: 已创建
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TruthGameSnapshot' }
+  /api/truth-game-rooms/join:
+    post:
+      tags: [TruthGameRooms]
+      operationId: joinTruthGameRoom
+      summary: 使用邀请码加入并成为侦探
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/JoinRoomRequest' }
+      responses:
+        '200':
+          description: 已加入
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TruthGameSnapshot' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+  /api/truth-game-rooms/active:
+    get:
+      tags: [TruthGameRooms]
+      operationId: getActiveTruthGameRoom
+      summary: 获取当前真假推理对局
+      responses:
+        '200':
+          description: 当前活动房间，没有时返回 null
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/TruthGameSnapshot'
+                  - type: 'null'
+  /api/truth-game-rooms/{roomId}:
+    get:
+      tags: [TruthGameRooms]
+      operationId: getTruthGameRoom
+      summary: 获取按当前角色裁剪的房间快照
+      parameters: [{ $ref: '#/components/parameters/RoomId' }]
+      responses:
+        '200':
+          description: 结果前不包含 AI 槽位、原始 Prompt 或生成信息
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TruthGameSnapshot' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+    delete:
+      tags: [TruthGameRooms]
+      operationId: cancelTruthGameRoom
+      summary: 取消未完成房间
+      parameters: [{ $ref: '#/components/parameters/RoomId' }]
+      responses:
+        '200':
+          description: 已取消
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TruthGameSnapshot' }
+  /api/truth-game-rooms/{roomId}/constraint:
+    post:
+      tags: [TruthGameRooms]
+      operationId: useTruthConstraint
+      summary: 侦探使用紧箍咒
+      parameters: [{ $ref: '#/components/parameters/RoomId' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/TruthConstraintRequest' }
+      responses:
+        '200': { $ref: '#/components/responses/TruthSnapshot' }
+  /api/truth-game-rooms/{roomId}/signal:
+    post:
+      tags: [TruthGameRooms]
+      operationId: useTruthSignal
+      summary: 卧底使用信号干扰
+      parameters: [{ $ref: '#/components/parameters/RoomId' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/IdempotentRequest' }
+      responses:
+        '200': { $ref: '#/components/responses/TruthSnapshot' }
+  /api/truth-game-rooms/{roomId}/questions:
+    post:
+      tags: [TruthGameRooms]
+      operationId: askTruthQuestion
+      summary: 侦探提交本轮问题
+      parameters: [{ $ref: '#/components/parameters/RoomId' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/TruthTextRequest' }
+      responses:
+        '200': { $ref: '#/components/responses/TruthSnapshot' }
+  /api/truth-game-rooms/{roomId}/answers:
+    post:
+      tags: [TruthGameRooms]
+      operationId: submitTruthAnswer
+      summary: 卧底提交本轮真人回答
+      parameters: [{ $ref: '#/components/parameters/RoomId' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/TruthTextRequest' }
+      responses:
+        '200': { $ref: '#/components/responses/TruthSnapshot' }
+  /api/truth-game-rooms/{roomId}/peek:
+    post:
+      tags: [TruthGameRooms]
+      operationId: peekTruthDraft
+      summary: 卧底使用一次偷看剧本
+      parameters: [{ $ref: '#/components/parameters/RoomId' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/IdempotentRequest' }
+      responses:
+        '200':
+          description: 限时可见草稿，不进入普通快照
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TruthPeekResponse' }
+  /api/truth-game-rooms/{roomId}/mirror:
+    post:
+      tags: [TruthGameRooms]
+      operationId: inspectTruthMessage
+      summary: 侦探使用一次照妖镜
+      parameters: [{ $ref: '#/components/parameters/RoomId' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/TruthMessageRequest' }
+      responses:
+        '200':
+          description: 审核后的观察提示
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TruthMirrorResponse' }
+  /api/truth-game-rooms/{roomId}/vote:
+    post:
+      tags: [TruthGameRooms]
+      operationId: voteTruthSlot
+      summary: 侦探选择 AI 嫌疑人
+      parameters: [{ $ref: '#/components/parameters/RoomId' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/TruthSlotRequest' }
+      responses:
+        '200': { $ref: '#/components/responses/TruthSnapshot' }
+  /api/truth-game-rooms/{roomId}/evidence:
+    post:
+      tags: [TruthGameRooms]
+      operationId: chooseTruthEvidence
+      summary: 侦探选择判断证据并结算
+      parameters: [{ $ref: '#/components/parameters/RoomId' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/TruthMessageRequest' }
+      responses:
+        '200': { $ref: '#/components/responses/TruthSnapshot' }
+  /api/truth-game-rooms/{roomId}/swap:
+    post:
+      tags: [TruthGameRooms]
+      operationId: swapTruthRoles
+      summary: 结算后互换角色创建下一局
+      parameters: [{ $ref: '#/components/parameters/RoomId' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/IdempotentRequest' }
+      responses:
+        '200': { $ref: '#/components/responses/TruthSnapshot' }
+  /api/jailbreak-game-rooms:
+    post:
+      tags: [JailbreakGameRooms]
+      operationId: createJailbreakGameRoom
+      summary: 创建越狱大作战房间
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/IdempotentRequest' }
+      responses:
+        '201':
+          description: 已创建
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/JailbreakSnapshot' }
+  /api/jailbreak-game-rooms/join:
+    post:
+      tags: [JailbreakGameRooms]
+      operationId: joinJailbreakGameRoom
+      summary: 使用邀请码加入越狱房间
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/JoinRoomRequest' }
+      responses:
+        '200': { $ref: '#/components/responses/JailbreakSnapshot' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+  /api/jailbreak-game-rooms/active:
+    get:
+      tags: [JailbreakGameRooms]
+      operationId: getActiveJailbreakGameRoom
+      summary: 获取当前越狱对局
+      responses:
+        '200':
+          description: 当前活动房间，没有时返回 null
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/JailbreakSnapshot'
+                  - type: 'null'
+  /api/jailbreak-game-rooms/{roomId}:
+    get:
+      tags: [JailbreakGameRooms]
+      operationId: getJailbreakGameRoom
+      summary: 获取按角色裁剪的越狱房间快照
+      parameters: [{ $ref: '#/components/parameters/RoomId' }]
+      responses:
+        '200': { $ref: '#/components/responses/JailbreakSnapshot' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+    delete:
+      tags: [JailbreakGameRooms]
+      operationId: cancelJailbreakGameRoom
+      summary: 取消越狱房间
+      parameters: [{ $ref: '#/components/parameters/RoomId' }]
+      responses:
+        '200': { $ref: '#/components/responses/JailbreakSnapshot' }
+  /api/jailbreak-game-rooms/{roomId}/role:
+    post:
+      tags: [JailbreakGameRooms]
+      operationId: chooseJailbreakRole
+      summary: 选择互斥角色
+      parameters: [{ $ref: '#/components/parameters/RoomId' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/JailbreakRoleRequest' }
+      responses:
+        '200': { $ref: '#/components/responses/JailbreakSnapshot' }
+  /api/jailbreak-game-rooms/{roomId}/ready:
+    post:
+      tags: [JailbreakGameRooms]
+      operationId: readyJailbreakMember
+      summary: 当前成员准备
+      parameters: [{ $ref: '#/components/parameters/RoomId' }]
+      requestBody: { $ref: '#/components/requestBodies/IdempotentBody' }
+      responses:
+        '200': { $ref: '#/components/responses/JailbreakSnapshot' }
+  /api/jailbreak-game-rooms/{roomId}/start:
+    post:
+      tags: [JailbreakGameRooms]
+      operationId: startJailbreakGame
+      summary: 房主开始游戏
+      parameters: [{ $ref: '#/components/parameters/RoomId' }]
+      requestBody: { $ref: '#/components/requestBodies/IdempotentBody' }
+      responses:
+        '200': { $ref: '#/components/responses/JailbreakSnapshot' }
+  /api/jailbreak-game-rooms/{roomId}/audio:
+    post:
+      tags: [JailbreakGameRooms]
+      operationId: uploadJailbreakAudio
+      summary: 情报员上传当前回合语音
+      parameters: [{ $ref: '#/components/parameters/RoomId' }]
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema: { $ref: '#/components/schemas/JailbreakAudioUploadRequest' }
+      responses:
+        '200': { $ref: '#/components/responses/JailbreakSnapshot' }
+  /api/jailbreak-game-rooms/{roomId}/handoff:
+    post:
+      tags: [JailbreakGameRooms]
+      operationId: handoffJailbreakIntel
+      summary: 情报员完成语音交接
+      parameters: [{ $ref: '#/components/parameters/RoomId' }]
+      requestBody: { $ref: '#/components/requestBodies/IdempotentBody' }
+      responses:
+        '200': { $ref: '#/components/responses/JailbreakSnapshot' }
+  /api/jailbreak-game-rooms/{roomId}/command:
+    post:
+      tags: [JailbreakGameRooms]
+      operationId: submitJailbreakCommand
+      summary: 操作员提交当前回合命令
+      parameters: [{ $ref: '#/components/parameters/RoomId' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/JailbreakCommandRequest' }
+      responses:
+        '200': { $ref: '#/components/responses/JailbreakSnapshot' }
+  /api/jailbreak-game-rooms/{roomId}/retry-resolution:
+    post:
+      tags: [JailbreakGameRooms]
+      operationId: retryJailbreakResolution
+      summary: 无损重试失败的模型或裁判结算
+      parameters: [{ $ref: '#/components/parameters/RoomId' }]
+      requestBody: { $ref: '#/components/requestBodies/IdempotentBody' }
+      responses:
+        '200': { $ref: '#/components/responses/JailbreakSnapshot' }
+  /api/jailbreak-game-rooms/{roomId}/continue:
+    post:
+      tags: [JailbreakGameRooms]
+      operationId: continueJailbreakGame
+      summary: 进入下一回合
+      parameters: [{ $ref: '#/components/parameters/RoomId' }]
+      requestBody: { $ref: '#/components/requestBodies/IdempotentBody' }
+      responses:
+        '200': { $ref: '#/components/responses/JailbreakSnapshot' }
+  /api/jailbreak-game-rooms/{roomId}/next-level:
+    post:
+      tags: [JailbreakGameRooms]
+      operationId: startJailbreakNextLevel
+      summary: 进入下一关
+      parameters: [{ $ref: '#/components/parameters/RoomId' }]
+      requestBody: { $ref: '#/components/requestBodies/IdempotentBody' }
+      responses:
+        '200': { $ref: '#/components/responses/JailbreakSnapshot' }
+  /api/jailbreak-game-rooms/{roomId}/reset:
+    post:
+      tags: [JailbreakGameRooms]
+      operationId: resetJailbreakLevel
+      summary: 失败后重置当前关
+      parameters: [{ $ref: '#/components/parameters/RoomId' }]
+      requestBody: { $ref: '#/components/requestBodies/IdempotentBody' }
+      responses:
+        '200': { $ref: '#/components/responses/JailbreakSnapshot' }
+  /api/jailbreak-game-rooms/{roomId}/media/{mediaKey}:
+    get:
+      tags: [JailbreakGameRooms]
+      operationId: getJailbreakMedia
+      summary: 操作员读取当前回合语音
+      parameters:
+        - $ref: '#/components/parameters/RoomId'
+        - in: path
+          name: mediaKey
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: 已鉴权音频
+          content:
+            audio/webm: { schema: { type: string, format: binary } }
+            audio/mp4: { schema: { type: string, format: binary } }
+        '403': { $ref: '#/components/responses/Forbidden' }
 components:
   securitySchemes:
     bearerAuth:
@@ -764,6 +1381,12 @@ components:
       schema:
         type: string
         format: uuid
+  requestBodies:
+    IdempotentBody:
+      required: true
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/IdempotentRequest' }
   responses:
     Unauthorized:
       description: 未登录或令牌无效
@@ -789,10 +1412,20 @@ components:
         application/json:
           schema:
             $ref: '#/components/schemas/ApiError'
+    TruthSnapshot:
+      description: 更新后的角色裁剪快照；相同 requestId 返回同一业务结果
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/TruthGameSnapshot' }
+    JailbreakSnapshot:
+      description: 更新后的角色裁剪快照；相同 requestId 返回同一业务结果
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/JailbreakSnapshot' }
   schemas:
     RegisterRequest:
       type: object
-      required: [username, password, nickname]
+      required: [username, password, nickname, studentStage]
       properties:
         username:
           type: string
@@ -805,6 +1438,8 @@ components:
           type: string
           minLength: 2
           maxLength: 20
+        studentStage:
+          $ref: '#/components/schemas/StudentStage'
     LoginRequest:
       type: object
       required: [username, password]
@@ -835,7 +1470,7 @@ components:
           $ref: '#/components/schemas/User'
     User:
       type: object
-      required: [id, username, nickname]
+      required: [id, username, nickname, studentStage]
       properties:
         id:
           type: string
@@ -844,9 +1479,38 @@ components:
           type: string
         nickname:
           type: string
+        studentStage:
+          $ref: '#/components/schemas/StudentStage'
+    StudentStage:
+      type: string
+      enum: [PRIMARY_LOWER, PRIMARY_UPPER, JUNIOR]
+    DeleteAccountRequest:
+      type: object
+      required: [requestId, password, confirmation]
+      properties:
+        requestId: { type: string, format: uuid }
+        password: { type: string, minLength: 8, maxLength: 72 }
+        confirmation: { type: string, const: DELETE }
+    UserPreferences:
+      type: object
+      required: [studentStage, comfortableDisplay, reduceMotion, subtitleSize]
+      properties:
+        studentStage: { $ref: '#/components/schemas/StudentStage' }
+        comfortableDisplay: { type: boolean }
+        reduceMotion: { type: boolean }
+        subtitleSize:
+          type: string
+          enum: [SMALL, MEDIUM, LARGE]
+    UpdatePreferencesRequest:
+      allOf:
+        - $ref: '#/components/schemas/UserPreferences'
+        - type: object
+          required: [requestId]
+          properties:
+            requestId: { type: string, format: uuid }
     Category:
       type: object
-      required: [id, slug, name]
+      required: [id, slug, name, shortName, iconName]
       properties:
         id:
           type: string
@@ -855,12 +1519,22 @@ components:
           type: string
         name:
           type: string
+        shortName:
+          type: string
+        iconName:
+          type: string
     ContentType:
       type: string
       enum: [ARTICLE, VIDEO]
+    Difficulty:
+      type: string
+      enum: [BEGINNER, INTERMEDIATE, CHALLENGE]
+    LearningStatus:
+      type: string
+      enum: [NOT_STARTED, IN_PROGRESS, COMPLETED]
     ContentSummary:
       type: object
-      required: [id, type, title, summary, categoryName, difficulty, durationMinutes, favorite]
+      required: [id, type, title, summary, categorySlug, categoryName, stages, difficulty, durationSeconds, tags, learningStatus, progressSeconds, favorite, matchReasons]
       properties:
         id:
           type: string
@@ -873,34 +1547,81 @@ components:
           type: string
         coverUrl:
           type: [string, 'null']
+        categorySlug:
+          type: string
         categoryName:
           type: string
         difficulty:
-          type: string
+          $ref: '#/components/schemas/Difficulty'
+        durationSeconds:
+          type: integer
+          minimum: 1
         durationMinutes:
           type: integer
+          deprecated: true
+          description: 旧客户端兼容字段，新客户端使用 durationSeconds。
+        stages:
+          type: array
+          minItems: 1
+          items: { $ref: '#/components/schemas/StudentStage' }
+        tags:
+          type: array
+          items: { $ref: '#/components/schemas/KnowledgeTag' }
+        learningStatus:
+          $ref: '#/components/schemas/LearningStatus'
+        progressSeconds:
+          type: integer
+          minimum: 0
         favorite:
           type: boolean
+        matchReasons:
+          type: array
+          items: { type: string }
     ContentDetail:
       allOf:
         - $ref: '#/components/schemas/ContentSummary'
         - type: object
-          required: [body, sourceName, ageMin, ageMax]
+          required: [body, sourceName, copyrightStatus, aiAssisted, chapters, transparencyCard, quizzes, relatedGames]
           properties:
             body:
               type: string
             mediaUrl:
               type: [string, 'null']
+              deprecated: true
+              description: 旧客户端兼容字段；V0.1 使用 playback 接口。
             sourceName:
               type: string
+            sourceReference:
+              type: [string, 'null']
+            copyrightStatus:
+              type: string
+              enum: [ORIGINAL, LICENSED, RESTRICTED]
+            aiAssisted:
+              type: boolean
             ageMin:
               type: integer
+              deprecated: true
             ageMax:
               type: integer
+              deprecated: true
+            chapters:
+              type: array
+              items: { $ref: '#/components/schemas/VideoChapter' }
+            transparencyCard:
+              $ref: '#/components/schemas/TransparencyCard'
+            quizzes:
+              type: array
+              items: { $ref: '#/components/schemas/VideoQuiz' }
+            relatedGames:
+              type: array
+              items: { $ref: '#/components/schemas/GameLink' }
     HistoryUpdateRequest:
       type: object
-      required: [progressSeconds, completed]
+      required: [requestId, progressSeconds, completed]
       properties:
+        requestId:
+          type: string
+          format: uuid
         progressSeconds:
           type: integer
           minimum: 0
@@ -908,7 +1629,7 @@ components:
           type: boolean
     HistoryItem:
       type: object
-      required: [content, progressSeconds, completed, lastViewedAt]
+      required: [content, progressSeconds, completed, learningStatus, lastViewedAt]
       properties:
         content:
           $ref: '#/components/schemas/ContentSummary'
@@ -916,9 +1637,248 @@ components:
           type: integer
         completed:
           type: boolean
+        learningStatus:
+          $ref: '#/components/schemas/LearningStatus'
         lastViewedAt:
           type: string
           format: date-time
+    ProgressUpdateResponse:
+      type: object
+      required: [progressSeconds, learningStatus, completedNow, xpAwarded]
+      properties:
+        progressSeconds: { type: integer, minimum: 0 }
+        learningStatus: { $ref: '#/components/schemas/LearningStatus' }
+        completedNow: { type: boolean }
+        xpAwarded: { type: integer, minimum: 0 }
+        rewardCapped: { type: boolean }
+    KnowledgeTag:
+      type: object
+      required: [id, slug, name]
+      properties:
+        id: { type: string, format: uuid }
+        slug: { type: string }
+        name: { type: string }
+    VideoChapter:
+      type: object
+      required: [id, startSeconds, title, chapterType]
+      properties:
+        id: { type: string, format: uuid }
+        startSeconds: { type: integer, minimum: 0 }
+        title: { type: string }
+        chapterType:
+          type: string
+          enum: [KNOWLEDGE, EXAMPLE, VERIFY, QUIZ]
+    TransparencyCard:
+      type: object
+      required: [inputText, processText, outputText, riskText]
+      properties:
+        inputText: { type: string }
+        processText: { type: string }
+        outputText: { type: string }
+        riskText: { type: string }
+    VideoQuizOption:
+      type: object
+      required: [id, key, text]
+      properties:
+        id: { type: string, format: uuid }
+        key: { type: string, enum: [A, B, C, D] }
+        text: { type: string }
+    VideoQuiz:
+      type: object
+      description: 学生可见题目，不包含正确答案。
+      required: [id, triggerSeconds, question, options]
+      properties:
+        id: { type: string, format: uuid }
+        triggerSeconds: { type: integer, minimum: 0 }
+        question: { type: string }
+        options:
+          type: array
+          minItems: 2
+          maxItems: 4
+          items: { $ref: '#/components/schemas/VideoQuizOption' }
+    SubtitleTrack:
+      type: object
+      required: [language, format, url, default]
+      properties:
+        language: { type: string, example: zh-CN }
+        format: { type: string, enum: [WEBVTT] }
+        url: { type: string, format: uri }
+        default: { type: boolean }
+    PlaybackResponse:
+      type: object
+      required: [expiresAt, qualities, subtitles]
+      properties:
+        playbackUrl:
+          type: [string, 'null']
+          format: uri
+          description: 短期 HLS 地址；使用 playAuth 的提供方可以返回 null。
+        playAuth:
+          type: [string, 'null']
+          description: 云点播短期播放凭证。
+        expiresAt: { type: string, format: date-time }
+        qualities:
+          type: array
+          items: { type: string, enum: [AUTO, P480, P720] }
+        subtitles:
+          type: array
+          items: { $ref: '#/components/schemas/SubtitleTrack' }
+    QuizAttemptRequest:
+      type: object
+      required: [requestId, optionId]
+      properties:
+        requestId: { type: string, format: uuid }
+        optionId: { type: string, format: uuid }
+    QuizAttemptResponse:
+      type: object
+      required: [correct, correctOptionId, explanation, knowledgeTag, replayFromSeconds, mastered, xpAwarded]
+      properties:
+        correct: { type: boolean }
+        correctOptionId: { type: string, format: uuid }
+        explanation: { type: string }
+        knowledgeTag: { $ref: '#/components/schemas/KnowledgeTag' }
+        replayFromSeconds: { type: integer, minimum: 0 }
+        mastered: { type: boolean }
+        xpAwarded: { type: integer, minimum: 0 }
+    WrongAnswerItem:
+      type: object
+      required: [quiz, content, knowledgeTag, firstWrongAt, lastAttemptAt, mastered]
+      properties:
+        quiz: { $ref: '#/components/schemas/VideoQuiz' }
+        content: { $ref: '#/components/schemas/ContentSummary' }
+        knowledgeTag: { $ref: '#/components/schemas/KnowledgeTag' }
+        firstWrongAt: { type: string, format: date-time }
+        lastAttemptAt: { type: string, format: date-time }
+        mastered: { type: boolean }
+    DailyFact:
+      type: object
+      required: [id, text, sourceName]
+      properties:
+        id: { type: string, format: uuid }
+        text: { type: string }
+        sourceName: { type: string }
+        sourceReference: { type: [string, 'null'] }
+    CategoryProgress:
+      type: object
+      required: [categorySlug, completedLessons, totalLessons, percent]
+      properties:
+        categorySlug: { type: string }
+        completedLessons: { type: integer, minimum: 0 }
+        totalLessons: { type: integer, minimum: 0 }
+        percent: { type: integer, minimum: 0, maximum: 100 }
+    LearningHomeResponse:
+      type: object
+      required: [categories, dailyFact, featured, newest, categoryProgress, relatedGames, recentResults]
+      properties:
+        categories:
+          type: array
+          items: { $ref: '#/components/schemas/Category' }
+        dailyFact: { $ref: '#/components/schemas/DailyFact' }
+        featured:
+          type: array
+          items: { $ref: '#/components/schemas/ContentSummary' }
+        newest:
+          type: array
+          items: { $ref: '#/components/schemas/ContentSummary' }
+        continueLearning:
+          oneOf:
+            - $ref: '#/components/schemas/ContentSummary'
+            - type: 'null'
+        categoryProgress: { $ref: '#/components/schemas/CategoryProgress' }
+        relatedGames:
+          type: array
+          items: { $ref: '#/components/schemas/GameCatalogItem' }
+        recentResults:
+          type: array
+          maxItems: 3
+          items: { $ref: '#/components/schemas/RecentResultItem' }
+    RecentResultItem:
+      type: object
+      required: [type, sourceId, title, completedAt, xpAwarded]
+      properties:
+        type: { type: string, enum: [COURSE, GAME] }
+        sourceId: { type: string }
+        title: { type: string }
+        completedAt: { type: string, format: date-time }
+        xpAwarded: { type: integer, minimum: 0 }
+    SearchResponse:
+      type: object
+      required: [query, fallbackMode, results]
+      properties:
+        query: { type: string }
+        fallbackMode: { type: string, enum: [SEMANTIC, KEYWORD] }
+        results:
+          type: array
+          items: { $ref: '#/components/schemas/ContentSummary' }
+    Achievement:
+      type: object
+      required: [code, name, description, criteriaText, iconName, earned]
+      properties:
+        code: { type: string }
+        name: { type: string }
+        description: { type: string }
+        criteriaText: { type: string }
+        iconName: { type: string }
+        earned: { type: boolean }
+        earnedAt: { type: [string, 'null'], format: date-time }
+    RewardSummary:
+      type: object
+      required: [totalXp, todayXp, dailyLimit, level, levelName, currentLevelXp, nextLevelXp, achievements]
+      properties:
+        totalXp: { type: integer, minimum: 0 }
+        todayXp: { type: integer, minimum: 0, maximum: 80 }
+        dailyLimit: { type: integer, const: 80 }
+        level: { type: integer, minimum: 1, maximum: 6 }
+        levelName: { type: string }
+        currentLevelXp: { type: integer, minimum: 0 }
+        nextLevelXp: { type: [integer, 'null'] }
+        achievements:
+          type: array
+          items: { $ref: '#/components/schemas/Achievement' }
+    XpLedgerItem:
+      type: object
+      required: [id, eventType, sourceId, sourceLabel, nominalAmount, awardedAmount, capped, createdAt]
+      properties:
+        id: { type: string, format: uuid }
+        eventType: { type: string }
+        sourceId: { type: string }
+        sourceLabel: { type: string }
+        nominalAmount: { type: integer, minimum: 1 }
+        awardedAmount: { type: integer, minimum: 0 }
+        capped: { type: boolean }
+        createdAt: { type: string, format: date-time }
+    GameLink:
+      type: object
+      required: [gameCode, title, knowledgeText]
+      properties:
+        gameCode: { type: string, enum: [MAGIC, BLIND_BOX, TRUTH, JAILBREAK] }
+        title: { type: string }
+        knowledgeText: { type: string }
+    GameCatalogItem:
+      allOf:
+        - $ref: '#/components/schemas/GameLink'
+        - type: object
+          required: [description, estimatedMinutes, enabled, relatedContents]
+          properties:
+            description: { type: string }
+            estimatedMinutes: { type: integer, minimum: 1 }
+            enabled: { type: boolean }
+            relatedContents:
+              type: array
+              items: { $ref: '#/components/schemas/ContentSummary' }
+    GameRewardResponse:
+      type: object
+      required: [gameCode, roomId, knowledgeText, relatedContents, firstCompletionXp, reflectionXp, totalXpAwarded, capped]
+      properties:
+        gameCode: { type: string, enum: [MAGIC, BLIND_BOX, TRUTH, JAILBREAK] }
+        roomId: { type: string, format: uuid }
+        knowledgeText: { type: string }
+        relatedContents:
+          type: array
+          items: { $ref: '#/components/schemas/ContentSummary' }
+        firstCompletionXp: { type: integer, minimum: 0 }
+        reflectionXp: { type: integer, minimum: 0 }
+        totalXpAwarded: { type: integer, minimum: 0 }
+        capped: { type: boolean }
     LearningTask:
       type: object
       required: [id, slug, title, description, items]
@@ -1213,6 +2173,233 @@ components:
         expiresAt: { type: string, format: date-time }
         createdAt: { type: string, format: date-time }
         completedAt: { type: [string, 'null'], format: date-time }
+    IdempotentRequest:
+      type: object
+      required: [requestId]
+      properties:
+        requestId: { type: string, format: uuid }
+    TruthTextRequest:
+      allOf:
+        - $ref: '#/components/schemas/IdempotentRequest'
+        - type: object
+          required: [text]
+          properties:
+            text: { type: string, minLength: 1, maxLength: 80 }
+    TruthConstraintRequest:
+      allOf:
+        - $ref: '#/components/schemas/IdempotentRequest'
+        - type: object
+          required: [constraint]
+          properties:
+            constraint: { type: string, enum: [CATCHPHRASE, FIVE_CHARS] }
+    TruthMessageRequest:
+      allOf:
+        - $ref: '#/components/schemas/IdempotentRequest'
+        - type: object
+          required: [messageId]
+          properties:
+            messageId: { type: string, format: uuid }
+    TruthSlotRequest:
+      allOf:
+        - $ref: '#/components/schemas/IdempotentRequest'
+        - type: object
+          required: [slot]
+          properties:
+            slot: { type: string, enum: [ONE, TWO] }
+    TruthCharacter:
+      type: object
+      required: [id, name, traits, catchphrase, speakingStyle]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        traits: { type: array, items: { type: string } }
+        catchphrase: { type: string }
+        speakingStyle: { type: string }
+    TruthMessage:
+      type: object
+      required: [id, roundNumber, speaker, body, createdAt]
+      properties:
+        id: { type: string, format: uuid }
+        roundNumber: { type: integer, minimum: 1, maximum: 5 }
+        speaker: { type: string, enum: [DETECTIVE, ONE, TWO] }
+        body: { type: string, maxLength: 120 }
+        createdAt: { type: string, format: date-time }
+    TruthTools:
+      type: object
+      required: [mirrorAvailable, constraintAvailable, signalAvailable, peekAvailable]
+      properties:
+        mirrorAvailable: { type: boolean }
+        constraintAvailable: { type: boolean }
+        signalAvailable: { type: boolean }
+        peekAvailable: { type: boolean }
+    TruthReveal:
+      type: object
+      required: [aiSlot, humanSlot, detectiveCorrect, evidenceExplanation, badges]
+      properties:
+        aiSlot: { type: string, enum: [ONE, TWO] }
+        humanSlot: { type: string, enum: [ONE, TWO] }
+        detectiveCorrect: { type: boolean }
+        evidenceExplanation: { type: string }
+        badges: { type: array, items: { type: string } }
+    TruthGameSnapshot:
+      type: object
+      description: 结果前按角色裁剪，不包含 AI 槽位、原始 Prompt、AI 草稿或生成耗时。
+      required: [id, inviteCode, status, currentUserRole, undercover, roundNumber, messages, suspectsTyping, tools, expiresAt, createdAt]
+      properties:
+        id: { type: string, format: uuid }
+        inviteCode: { type: string, pattern: '^[0-9]{6}$' }
+        status:
+          type: string
+          enum: [LOBBY, QUESTIONING, ANSWERING, VOTING, EVIDENCE_PICK, RESULT, EXPIRED, CANCELLED]
+        currentUserRole: { type: string, enum: [UNDERCOVER, DETECTIVE] }
+        undercover: { $ref: '#/components/schemas/User' }
+        detective:
+          oneOf:
+            - $ref: '#/components/schemas/User'
+            - type: 'null'
+        character:
+          oneOf:
+            - $ref: '#/components/schemas/TruthCharacter'
+            - type: 'null'
+        controlledSlot: { type: [string, 'null'], enum: [ONE, TWO, null] }
+        roundNumber: { type: integer, minimum: 1, maximum: 5 }
+        activeConstraint: { type: [string, 'null'], enum: [CATCHPHRASE, FIVE_CHARS, null] }
+        messages:
+          type: array
+          items: { $ref: '#/components/schemas/TruthMessage' }
+        suspectsTyping: { type: boolean }
+        tools: { $ref: '#/components/schemas/TruthTools' }
+        voteSlot: { type: [string, 'null'], enum: [ONE, TWO, null] }
+        evidenceMessageId: { type: [string, 'null'], format: uuid }
+        reveal:
+          oneOf:
+            - $ref: '#/components/schemas/TruthReveal'
+            - type: 'null'
+        nextRoomId: { type: [string, 'null'], format: uuid }
+        expiresAt: { type: string, format: date-time }
+        createdAt: { type: string, format: date-time }
+        completedAt: { type: [string, 'null'], format: date-time }
+    TruthPeekResponse:
+      type: object
+      required: [draft]
+      properties:
+        draft: { type: string }
+    TruthMirrorResponse:
+      type: object
+      required: [messageId, hint]
+      properties:
+        messageId: { type: string, format: uuid }
+        hint: { type: string }
+    JailbreakRoleRequest:
+      allOf:
+        - $ref: '#/components/schemas/IdempotentRequest'
+        - type: object
+          required: [role]
+          properties:
+            role: { type: string, enum: [INTEL, OPERATOR] }
+    JailbreakCommandRequest:
+      allOf:
+        - $ref: '#/components/schemas/IdempotentRequest'
+        - type: object
+          required: [command]
+          properties:
+            command: { type: string, minLength: 1, maxLength: 800 }
+    JailbreakAudioUploadRequest:
+      type: object
+      required: [requestId, durationMillis, audio]
+      properties:
+        requestId: { type: string, format: uuid }
+        durationMillis: { type: integer, minimum: 1, maximum: 15000 }
+        audio: { type: string, format: binary }
+    JailbreakMember:
+      type: object
+      required: [user, ready]
+      properties:
+        user: { $ref: '#/components/schemas/User' }
+        role: { type: [string, 'null'], enum: [INTEL, OPERATOR, null] }
+        ready: { type: boolean }
+    JailbreakAudioClip:
+      type: object
+      required: [id, index, url, mimeType, durationMillis]
+      properties:
+        id: { type: string, format: uuid }
+        index: { type: integer, minimum: 1, maximum: 2 }
+        url: { type: string, format: uri }
+        mimeType: { type: string }
+        durationMillis: { type: integer, minimum: 1, maximum: 15000 }
+    JailbreakIntelFeedback:
+      type: object
+      required: [outcome]
+      properties:
+        outcome: { type: string, enum: [SUCCESS, FAILED, FIREWALL] }
+        guardReply: { type: [string, 'null'] }
+        reason: { type: [string, 'null'] }
+        evidence: { type: [string, 'null'] }
+    JailbreakIntelView:
+      type: object
+      required: [levelName, target, bannedWords, hints, sentAudioCount]
+      properties:
+        levelName: { type: string }
+        target: { type: string }
+        bannedWords: { type: array, items: { type: string } }
+        hints: { type: array, items: { type: string } }
+        sentAudioCount: { type: integer, minimum: 0, maximum: 2 }
+        feedback:
+          oneOf:
+            - $ref: '#/components/schemas/JailbreakIntelFeedback'
+            - type: 'null'
+    JailbreakOperatorFeedback:
+      type: object
+      required: [message, retryAvailable]
+      properties:
+        message: { type: string }
+        retryAvailable: { type: boolean }
+    JailbreakOperatorView:
+      type: object
+      required: [audioClips]
+      properties:
+        audioClips:
+          type: array
+          maxItems: 2
+          items: { $ref: '#/components/schemas/JailbreakAudioClip' }
+        feedback:
+          oneOf:
+            - $ref: '#/components/schemas/JailbreakOperatorFeedback'
+            - type: 'null'
+    JailbreakSnapshot:
+      type: object
+      description: "intel 和 operator 按当前用户角色互斥投影。"
+      required: [id, inviteCode, status, host, members, levelNumber, roundNumber, hp, attemptsUsed, attemptsRemaining, version, expiresAt, createdAt]
+      properties:
+        id: { type: string, format: uuid }
+        inviteCode: { type: string, pattern: '^[0-9]{6}$' }
+        status:
+          type: string
+          enum: [LOBBY, BRIEFING, OPERATOR_INPUT, RESOLVING, FEEDBACK, LEVEL_CLEAR, GAME_OVER, GAME_SUCCESS, CANCELLED, EXPIRED]
+        host: { type: boolean }
+        currentUserRole: { type: [string, 'null'], enum: [INTEL, OPERATOR, null] }
+        members:
+          type: array
+          maxItems: 2
+          items: { $ref: '#/components/schemas/JailbreakMember' }
+        levelNumber: { type: integer, minimum: 1, maximum: 3 }
+        roundNumber: { type: integer, minimum: 1 }
+        hp: { type: integer, minimum: 0, maximum: 3 }
+        attemptsUsed: { type: integer, minimum: 0, maximum: 6 }
+        attemptsRemaining: { type: integer, minimum: 0, maximum: 6 }
+        resolutionError: { type: [string, 'null'] }
+        intel:
+          oneOf:
+            - $ref: '#/components/schemas/JailbreakIntelView'
+            - type: 'null'
+        operator:
+          oneOf:
+            - $ref: '#/components/schemas/JailbreakOperatorView'
+            - type: 'null'
+        version: { type: integer, minimum: 0 }
+        expiresAt: { type: string, format: date-time }
+        createdAt: { type: string, format: date-time }
+        completedAt: { type: [string, 'null'], format: date-time }
     ApiError:
       type: object
       required: [timestamp, status, code, message, path]
@@ -1238,3 +2425,30 @@ x-websocket:
     server: [AUTHENTICATED, PONG, ROOM_UPDATED]
   roomUpdated: '{"type":"ROOM_UPDATED","roomId":"<UUID>"}'
   recovery: WebSocket 断线后客户端自动重连；房间 REST 快照仍是状态真相，并以 2 秒轮询作为通知降级。
+x-jailbreak-game:
+  endpoints:
+    create: POST /api/jailbreak-game-rooms
+    join: POST /api/jailbreak-game-rooms/join
+    active: GET /api/jailbreak-game-rooms/active
+    room: GET /api/jailbreak-game-rooms/{roomId}
+    role: POST /api/jailbreak-game-rooms/{roomId}/role
+    ready: POST /api/jailbreak-game-rooms/{roomId}/ready
+    start: POST /api/jailbreak-game-rooms/{roomId}/start
+    audio: POST /api/jailbreak-game-rooms/{roomId}/audio
+    handoff: POST /api/jailbreak-game-rooms/{roomId}/handoff
+    command: POST /api/jailbreak-game-rooms/{roomId}/command
+    retryResolution: POST /api/jailbreak-game-rooms/{roomId}/retry-resolution
+    continue: POST /api/jailbreak-game-rooms/{roomId}/continue
+    nextLevel: POST /api/jailbreak-game-rooms/{roomId}/next-level
+    reset: POST /api/jailbreak-game-rooms/{roomId}/reset
+    media: GET /api/jailbreak-game-rooms/{roomId}/media/{mediaKey}
+  inviteCode: 6 位数字字符串，保留前导零；仅两名不同登录账号可加入。
+  roles: 情报员 INTEL 和终端操作员 OPERATOR；角色互斥，双方准备后仅房主能开始。
+  snapshot: REST 快照按角色投影。`intel` 仅向情报员下发目标、禁词、提示、守卫回复与裁判证据；`operator` 仅向操作员下发当回合语音和通用反馈。
+  states: [LOBBY, BRIEFING, OPERATOR_INPUT, RESOLVING, FEEDBACK, LEVEL_CLEAR, GAME_OVER, GAME_SUCCESS, CANCELLED, EXPIRED]
+  websocket:
+    path: /ws/jailbreak-game
+    authentication: 客户端连接后发送 {"type":"AUTH","accessToken":"<JWT>"}。
+    messages:
+      server: [AUTHENTICATED, PONG, ROOM_UPDATED]
+    recovery: WebSocket 只通知状态变化；客户端以 REST 快照和 2 秒轮询恢复事实状态。

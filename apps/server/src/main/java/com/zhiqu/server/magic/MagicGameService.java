@@ -3,7 +3,6 @@ package com.zhiqu.server.magic;
 import com.zhiqu.server.auth.AuthDtos.UserResponse;
 import com.zhiqu.server.auth.AuthService;
 import com.zhiqu.server.common.ApiException;
-import com.zhiqu.server.mentor.RoomRole;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -105,7 +104,7 @@ public class MagicGameService {
         MagicGameRoomEntity room = lockedRoom(roomId);
         refreshExpiry(room);
         requireMentor(room, userId);
-        requireStatus(room, MagicGameStatus.ROUND_1, "现在还不能施放老手魔法");
+        requireStatus(room, MagicGameStatus.ROUND_1, "现在还不能开始先手创作");
         List<String> terms = normalizedTerms(request.terms());
         String prompt = buildPrompt(terms);
         room.castMentor(joinTerms(terms), prompt, imageUrl(room.getId(), prompt), request.requestId());
@@ -122,7 +121,7 @@ public class MagicGameService {
         MagicGameRoomEntity room = lockedRoom(roomId);
         refreshExpiry(room);
         requireNovice(room, userId);
-        requireStatus(room, MagicGameStatus.ROUND_2, "现在还不能施放猜词魔法");
+        requireStatus(room, MagicGameStatus.ROUND_2, "现在还不能提交猜想结果");
         List<String> terms = normalizedTerms(request.terms());
         String prompt = buildPrompt(terms);
         room.castNovice(joinTerms(terms), prompt, imageUrl(room.getId(), prompt), score(splitTerms(room.getMentorTerms()), terms), request.requestId());
@@ -190,13 +189,13 @@ public class MagicGameService {
 
     private void requireMentor(MagicGameRoomEntity room, String userId) {
         if (!room.getMentorUserId().equals(userId)) {
-            throw new ApiException(HttpStatus.FORBIDDEN, "MAGIC_MENTOR_ONLY", "只有本局老手可以操作");
+            throw new ApiException(HttpStatus.FORBIDDEN, "MAGIC_MENTOR_ONLY", "只有本局先手创作者可以操作");
         }
     }
 
     private void requireNovice(MagicGameRoomEntity room, String userId) {
         if (!userId.equals(room.getNoviceUserId())) {
-            throw new ApiException(HttpStatus.FORBIDDEN, "MAGIC_NOVICE_ONLY", "只有本局新手可以操作");
+            throw new ApiException(HttpStatus.FORBIDDEN, "MAGIC_NOVICE_ONLY", "只有本局猜想者可以操作");
         }
     }
 
@@ -228,7 +227,7 @@ public class MagicGameService {
     private MagicGameSnapshot snapshot(MagicGameRoomEntity room, String currentUserId) {
         UserResponse mentor = authService.currentUser(room.getMentorUserId());
         UserResponse novice = room.getNoviceUserId() == null ? null : authService.currentUser(room.getNoviceUserId());
-        RoomRole role = room.getMentorUserId().equals(currentUserId) ? RoomRole.MENTOR : RoomRole.NOVICE;
+        MagicGameRole role = room.getMentorUserId().equals(currentUserId) ? MagicGameRole.MENTOR : MagicGameRole.NOVICE;
         return new MagicGameSnapshot(
                 room.getId(), room.getInviteCode(), room.getStatus(), role, mentor, novice,
                 splitTerms(room.getMentorTerms()), room.getMentorPrompt(), room.getMentorImageUrl(),
